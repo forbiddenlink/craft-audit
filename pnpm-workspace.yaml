@@ -29,4 +29,4 @@ overrides:
   proxy-addr: ">=2.0.8 <3"
   'source-map-js@1': '>=1.2.2 <2.0.0'
   "ws@8": "8.23.0"
-  cross-spawn: ">=7.1.0 <8.0.0"
+  cross-spawn: '>=7.1.1 <8.0.0'
