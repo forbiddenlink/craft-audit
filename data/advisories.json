@@ -5078,6 +5078,32 @@
     "url": "https://github.com/advisories/GHSA-6439-2f28-8p8q"
   },
   {
+    "id": "CVE-2026-123339",
+    "ghsa": "GHSA-wg5q-m2ww-f3c9",
+    "package": "symfony/http-kernel",
+    "title": "Symfony: Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
+    "severity": "low",
+    "ranges": [
+      {
+        "vulnerable": "< 5.4.56",
+        "fixedIn": "5.4.56"
+      },
+      {
+        "vulnerable": ">= 6.0.0, < 6.4.50",
+        "fixedIn": "6.4.50"
+      },
+      {
+        "vulnerable": ">= 7.0.0, < 7.4.23",
+        "fixedIn": "7.4.23"
+      },
+      {
+        "vulnerable": ">= 8.0.0, < 8.1.11",
+        "fixedIn": "8.1.11"
+      }
+    ],
+    "url": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
+  },
+  {
     "id": "CVE-2022-24894",
     "ghsa": "GHSA-h7vf-5wrv-9fhv",
     "package": "symfony/http-kernel",
