@@ -5560,20 +5560,6 @@
     "url": "https://github.com/advisories/GHSA-7cvr-xhm5-x998"
   },
   {
-    "id": "CVE-2026-49981",
-    "ghsa": "GHSA-529h-vh3j-85hq",
-    "package": "twig/twig",
-    "title": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
-    "severity": "high",
-    "ranges": [
-      {
-        "vulnerable": "<= 3.26.0",
-        "fixedIn": "3.27.0"
-      }
-    ],
-    "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq"
-  },
-  {
     "id": "CVE-2026-48808",
     "ghsa": "GHSA-h8vq-8gpg-mhcg",
     "package": "twig/twig",
@@ -5698,6 +5684,20 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-7fxw-r6jv-74c8"
+  },
+  {
+    "id": "CVE-2026-46636",
+    "ghsa": "GHSA-529h-vh3j-85hq",
+    "package": "twig/twig",
+    "title": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
+    "severity": "high",
+    "ranges": [
+      {
+        "vulnerable": "<= 3.26.0",
+        "fixedIn": "3.27.0"
+      }
+    ],
+    "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq"
   },
   {
     "id": "CVE-2026-46635",
