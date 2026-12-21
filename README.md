@@ -4,7 +4,7 @@ Comprehensive audit tool for Craft CMS projects. Detects template performance is
 
 ## Features
 
-- **Template Analysis** — N+1 queries, missing eager loading, deprecated APIs, unbounded queries, mixed loading strategies, XSS risks, SSTI patterns, Twig callable-injection payloads (`|map('system')`, `_self.env`), open redirects from request parameters, raw SQL in templates, missing CSRF tokens, accessibility checks (missing alt, labels, lang)
+- **Template Analysis** — N+1 queries (including relations loaded inside partials that a loop includes), missing eager loading, deprecated APIs, unbounded queries, mixed loading strategies, XSS risks, SSTI patterns, Twig callable-injection payloads (`|map('system')`, `_self.env`), open redirects from request parameters, raw SQL in templates, missing CSRF tokens, accessibility checks (missing alt, labels, lang)
 - **Security Scanning** — Craft core, plugin and dependency advisories from the GitHub Advisory Database (actively exploited CVEs on the CISA KEV list rank as critical), committed or reused `CRAFT_SECURITY_KEY` values, end-of-life Craft 4 and PHP, PHP runtime hardening, Composer supply-chain settings, indicators of compromise (webshell patterns, PHP in public uploads, known malware files), live exposure probes for `.env`, `.git` and storage, production config hardening (5 checks), HTTPS enforcement, file permission checks, web-exposed sensitive files, hardcoded security keys, disabled CSRF, devMode in production, dangerous file extensions, debug output patterns
 - **Plugin Vulnerability Scanner** — Checks every installed package in `composer.lock` against `data/advisories.json`, refreshed weekly by `update-cves`
 - **HTTP Security Headers** — Opt-in `--site-url` check for HSTS (with preload eligibility), X-Content-Type-Options, X-Frame-Options, CSP (including Report-Only mode detection), Referrer-Policy, Permissions-Policy, CORS misconfiguration, deprecated X-XSS-Protection warning, plus Server/X-Powered-By leak detection
@@ -190,7 +190,7 @@ See [docs/presets.md](docs/presets.md) for details.
 
 | Rule ID | Description |
 |---------|-------------|
-| `template/n-plus-one-loop` | N+1 query in loop without eager loading |
+| `template/n-plus-one-loop` | N+1 query in loop without eager loading, also through `include`, `embed` and `include()` with literal names |
 | `template/missing-eager-load` | Missing eager loading for relations in loop |
 | `template/missing-limit` | Unbounded element query in loop |
 | `template/deprecated-api` | Deprecated Craft/Twig API usage |
