@@ -578,6 +578,35 @@ const RULE_METADATA: Record<string, RuleMetadata> = {
     title: 'Module code check failed',
     description: 'Custom module and controller checks did not complete and findings are incomplete.',
   },
+  'security/mcp-public-unpublished-content': {
+    title: 'Public MCP server exposes unpublished content',
+    description: "Craft's public MCP server lets anonymous callers query drafts, revisions or disabled elements.",
+    helpUri: 'https://craftcms.com/docs/5.x/system/mcp.html#public-server',
+  },
+  'security/mcp-public-user-data': {
+    title: 'Public MCP server exposes users',
+    description: "Craft's public MCP server includes user groups in the content anonymous callers can query.",
+    helpUri: 'https://craftcms.com/docs/5.x/system/mcp.html#public-server',
+  },
+  'security/mcp-public-plugin-tools': {
+    title: 'Public MCP server offers plugin tools',
+    description: 'Plugin-provided tools are approved for anonymous callers; plugins decide what those tools return.',
+    helpUri: 'https://craftcms.com/docs/5.x/system/mcp.html#public-server',
+  },
+  'security/mcp-dangerous-tools': {
+    title: 'craft-mcp dangerous tools on in production',
+    description: 'config/craft-mcp.php enables PHP execution, raw SQL, GraphQL mutations and backups outside a development environment.',
+    helpUri: 'https://github.com/stimmtdigital/craft-mcp/blob/main/docs/configuration.md#production',
+  },
+  'system/craft-prerelease': {
+    title: 'Pre-release Craft version',
+    description: 'The project requires an alpha, beta or RC build of Craft CMS.',
+    helpUri: 'https://craftcms.com/knowledge-base/supported-versions',
+  },
+  'runtime/mcp-exposure-failed': {
+    title: 'MCP exposure check failed',
+    description: 'MCP exposure checks did not complete and findings are incomplete.',
+  },
   'runtime/php-hardening-failed': {
     title: 'PHP hardening check failed',
     description: 'PHP and container hardening checks did not complete and findings are incomplete.',
@@ -1320,6 +1349,42 @@ const EXTENDED_RULE_METADATA: Record<string, ExtendedRuleMetadata> = {
   },
   'runtime/module-security-failed': {
     ...RULE_METADATA['runtime/module-security-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'security/mcp-public-unpublished-content': {
+    ...RULE_METADATA['security/mcp-public-unpublished-content'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Turn off Allow Drafts, Allow Revisions and Allow Inactive Elements for the public MCP server.',
+  },
+  'security/mcp-public-user-data': {
+    ...RULE_METADATA['security/mcp-public-user-data'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Remove user groups from the public MCP server unless every user field is meant to be public.',
+  },
+  'security/mcp-public-plugin-tools': {
+    ...RULE_METADATA['security/mcp-public-plugin-tools'],
+    severity: 'medium',
+    category: 'security',
+    fixGuidance: 'Confirm each plugin tool only returns public data, or remove it from the public server.',
+  },
+  'security/mcp-dangerous-tools': {
+    ...RULE_METADATA['security/mcp-dangerous-tools'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Set enableDangerousTools only inside a development environment block.',
+  },
+  'system/craft-prerelease': {
+    ...RULE_METADATA['system/craft-prerelease'],
+    severity: 'medium',
+    category: 'system',
+    fixGuidance: 'Run a stable Craft release in production; pre-releases do not get security advisories or a support window.',
+  },
+  'runtime/mcp-exposure-failed': {
+    ...RULE_METADATA['runtime/mcp-exposure-failed'],
     severity: 'high',
     category: 'runtime',
     fixGuidance: 'Check error details and fix analyzer configuration.',

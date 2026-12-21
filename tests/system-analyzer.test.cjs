@@ -296,3 +296,15 @@ test('detectProjectPhpVersion reads the PHP version the project pins, never the 
   );
   assert.equal(detectProjectPhpVersion(make({ Dockerfile: 'FROM node:20\n', 'README.md': 'php 7.4' })), undefined);
 });
+
+test('buildIssues flags a pre-release Craft 6 and leaves stable Craft 5 alone', () => {
+  const beta = { version: '6.0.0-beta.5', edition: 'unknown', phpVersion: '8.3', dbDriver: 'unknown' };
+  const issues = buildIssues('/fake/path', { require: { 'craftcms/cms': '6.0.0-beta.5' } }, beta);
+  const prerelease = issues.find((i) => i.ruleId === 'system/craft-prerelease');
+  assert.ok(prerelease);
+  assert.match(prerelease.suggestion, /Laravel/);
+
+  const stable = { version: '5.12.7', edition: 'unknown', phpVersion: '8.3', dbDriver: 'unknown' };
+  const stableIssues = buildIssues('/fake/path', { require: { 'craftcms/cms': '5.12.7' } }, stable);
+  assert.ok(!stableIssues.some((i) => i.ruleId === 'system/craft-prerelease'));
+});

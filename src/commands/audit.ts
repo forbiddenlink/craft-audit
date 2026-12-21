@@ -14,6 +14,7 @@ import { collectSecurityIssues } from '../analyzers/security';
 import { analyzePluginSecurity } from '../analyzers/plugin-security';
 import { analyzePhpHardening } from '../analyzers/php-hardening';
 import { analyzeModuleSecurity } from '../analyzers/module-security';
+import { analyzeMcpExposure } from '../analyzers/mcp-exposure';
 import { analyzeComposerSupplyChain } from '../analyzers/composer-supply-chain';
 import { probeExposure } from '../analyzers/exposure-probes';
 import { dropComposerAuditDuplicates } from '../core/advisories';
@@ -594,6 +595,21 @@ async function runAudit(config: AuditConfig, cache?: AnalysisCache): Promise<Aud
           category: 'security',
           failureMessage: 'Module code analyzer failed; controller and query findings may be incomplete.',
           run: () => analyzeModuleSecurity(config.projectPath, config.securityFileLimit),
+        },
+        config,
+        true
+      ),
+    });
+
+    tasks.push({
+      name: 'MCP exposure',
+      promise: runAnalyzerStep(
+        {
+          name: 'Checking MCP server exposure',
+          ruleId: 'runtime/mcp-exposure-failed',
+          category: 'security',
+          failureMessage: 'MCP exposure analyzer failed; MCP findings may be incomplete.',
+          run: () => analyzeMcpExposure(config.projectPath),
         },
         config,
         true
