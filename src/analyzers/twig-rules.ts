@@ -338,6 +338,18 @@ function checkLoops(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
   }
 }
 
+/** `name.field.method()...` starting at i: the field and the methods chained on it. */
+function relationChainAt(tokens: Token[], i: number): { variable: string; field: string; methods: string[] } | undefined {
+  if (!pathAt(tokens, i, [tokens[i]?.value]) || !isPunct(tokens[i + 1], '.') || !isName(tokens[i + 2])) return undefined;
+  const methods: string[] = [];
+  let j = i + 3;
+  while (isPunct(tokens[j], '.') && isName(tokens[j + 1]) && isPunct(tokens[j + 2], '(')) {
+    methods.push(tokens[j + 1].value);
+    j = closingIndex(tokens, j + 2) + 1;
+  }
+  return { variable: tokens[i].value, field: tokens[i + 2].value, methods };
+}
+
 /** Reports `item.field.one()` style relation access inside a loop whose query does not eager-load `field`. */
 function checkRelationAccess(
   analysis: TemplateAnalysis,
@@ -358,14 +370,9 @@ function checkRelationAccess(
     const tokens = node.tokens;
 
     for (let i = 0; i < tokens.length; i++) {
-      if (!pathAt(tokens, i, [loop.variable]) || !isPunct(tokens[i + 1], '.') || !isName(tokens[i + 2])) continue;
-      const field = tokens[i + 2].value;
-      const methods: string[] = [];
-      let j = i + 3;
-      while (isPunct(tokens[j], '.') && isName(tokens[j + 1]) && isPunct(tokens[j + 2], '(')) {
-        methods.push(tokens[j + 1].value);
-        j = closingIndex(tokens, j + 2) + 1;
-      }
+      const chain = relationChainAt(tokens, i);
+      if (!chain || chain.variable !== loop.variable) continue;
+      const { field, methods } = chain;
 
       if (methods.includes('eagerly')) {
         eagerlyLines.push(tokens[i].line);
