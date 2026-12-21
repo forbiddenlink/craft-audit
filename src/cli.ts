@@ -119,7 +119,7 @@ function addSharedOptions(cmd: Command): Command {
     .option('--bitbucket-report-link <url>', 'Link included in Bitbucket Code Insights report payload')
     .option('--fix', 'Interactive guided fix mode')
     .option('--batch-fix', 'Non-interactive batch fix mode')
-    .option('--dry-run', 'Preview fixes without writing changes')
+    .option('--dry-run', 'With --batch-fix: report what would change without writing files')
     .option('--fix-dry-run', 'Preview all fixable issues as diffs without applying')
     .option('--safe-only', 'Only apply safe fixes in batch mode')
     .option('--site-url <url>', 'Site URL for HTTP security header checks (opt-in)')
