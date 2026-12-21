@@ -1,5 +1,5 @@
 import { parseVersion } from '../core/semver';
-import { effectiveSeverity, findAdvisories, fixSuggestion, kevNote, loadAdvisories } from '../core/advisories';
+import { effectiveSeverity, findAdvisories, fixSuggestion, exploitNote, loadAdvisories } from '../core/advisories';
 import * as path from 'node:path';
 
 import { SecurityIssue } from '../types';
@@ -406,7 +406,7 @@ async function scanKnownCves(projectPath: string): Promise<SecurityIssue[]> {
       category: 'security',
       type: 'known-cve',
       ruleId: 'security/known-cve',
-      message: `${advisory.id}: ${advisory.title}. Installed version ${craftVersion} is affected.${kevNote(advisory)}`,
+      message: `${advisory.id}: ${advisory.title}. Installed version ${craftVersion} is affected.${exploitNote(advisory)}`,
       suggestion: fixSuggestion('Craft CMS', advisory, range),
       docsUrl: advisory.url,
       confidence: 0.95,

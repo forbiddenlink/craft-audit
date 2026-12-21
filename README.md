@@ -4,8 +4,8 @@ Comprehensive audit tool for Craft CMS projects. Detects template performance is
 
 ## Features
 
-- **Template Analysis** — N+1 queries, missing eager loading, deprecated APIs, unbounded queries, mixed loading strategies, XSS risks, SSTI patterns, Twig callable-injection payloads (`|map('system')`, `_self.env`), open redirects from request parameters, raw SQL in templates, missing CSRF tokens, accessibility checks (missing alt, labels, lang)
-- **Security Scanning** — Craft core, plugin and dependency advisories from the GitHub Advisory Database (actively exploited CVEs on the CISA KEV list rank as critical), committed or reused `CRAFT_SECURITY_KEY` values, end-of-life Craft 4 and PHP, PHP runtime hardening, Composer supply-chain settings, indicators of compromise (webshell patterns, PHP in public uploads, known malware files), live exposure probes for `.env`, `.git` and storage, production config hardening (5 checks), HTTPS enforcement, file permission checks, web-exposed sensitive files, hardcoded security keys, disabled CSRF, devMode in production, dangerous file extensions, debug output patterns
+- **Template Analysis** — N+1 queries (including relations loaded inside partials that a loop includes), missing eager loading, deprecated APIs, unbounded queries, mixed loading strategies, XSS risks, SSTI patterns, Twig callable-injection payloads (`|map('system')`, `_self.env`), open redirects from request parameters, raw SQL in templates, missing CSRF tokens, per-visitor content (`currentUser`, CSRF tokens, request data) cached by `{% cache %}`, accessibility checks (missing alt, labels, lang)
+- **Security Scanning** — Craft core, plugin and dependency advisories from the GitHub Advisory Database (actively exploited CVEs on the CISA KEV list rank as critical), committed or reused `CRAFT_SECURITY_KEY` values, end-of-life Craft 4 and PHP, pre-release Craft (including Craft 6 betas), PHP runtime hardening, custom module code (anonymous controller actions that write on GET, disabled CSRF, SQL built from variables, redirects to request parameters), MCP exposure (Craft's public MCP server serving drafts, users or plugin tools to anonymous callers; craft-mcp dangerous tools left on in production), Composer supply-chain settings, indicators of compromise (webshell patterns, PHP in public uploads, known malware files), live exposure probes for `.env`, `.git` and storage, production config hardening (5 checks), HTTPS enforcement, file permission checks, web-exposed sensitive files, hardcoded security keys, disabled CSRF, devMode in production, dangerous file extensions, debug output patterns
 - **Plugin Vulnerability Scanner** — Checks every installed package in `composer.lock` against `data/advisories.json`, refreshed weekly by `update-cves`
 - **HTTP Security Headers** — Opt-in `--site-url` check for HSTS (with preload eligibility), X-Content-Type-Options, X-Frame-Options, CSP (including Report-Only mode detection), Referrer-Policy, Permissions-Policy, CORS misconfiguration, deprecated X-XSS-Protection warning, plus Server/X-Powered-By leak detection
 - **CSP Header Generator** — `--generate-csp` scans templates and generates Content-Security-Policy recommendations
@@ -45,6 +45,13 @@ node dist/cli.js --version
 ```
 
 Examples below use `craft-audit` for brevity; run them as `node dist/cli.js` from the clone until the package is published.
+
+Or run it from Docker, with PHP and Composer included:
+
+```bash
+docker build -t craft-audit https://github.com/forbiddenlink/craft-audit.git
+docker run --rm -v "$PWD:/project:ro" craft-audit audit /project
+```
 
 ## Quick Start
 
@@ -190,7 +197,7 @@ See [docs/presets.md](docs/presets.md) for details.
 
 | Rule ID | Description |
 |---------|-------------|
-| `template/n-plus-one-loop` | N+1 query in loop without eager loading |
+| `template/n-plus-one-loop` | N+1 query in loop without eager loading, also through `include`, `embed` and `include()` with literal names |
 | `template/missing-eager-load` | Missing eager loading for relations in loop |
 | `template/missing-limit` | Unbounded element query in loop |
 | `template/deprecated-api` | Deprecated Craft/Twig API usage |
@@ -365,7 +372,21 @@ See [docs/integrations.md](docs/integrations.md) for detailed configuration.
 
 ## CI/CD
 
-- **GitHub Actions** — SARIF upload to Code Scanning. See [docs/github-actions.md](docs/github-actions.md).
+- **GitHub Actions** — the repo is a GitHub Action that builds craft-audit, runs it and uploads SARIF to Code Scanning:
+
+  ```yaml
+  permissions:
+    contents: read
+    security-events: write
+  steps:
+    - uses: actions/checkout@v5
+    - uses: forbiddenlink/craft-audit@main   # pin to a release tag once one exists
+      with:
+        exit-threshold: high
+        args: --preset strict
+  ```
+
+  Inputs: `path`, `output-file`, `exit-threshold`, `args`, `upload-sarif`, `node-version`. See [docs/github-actions.md](docs/github-actions.md).
 - **Bitbucket Pipelines** — Code Insights integration. See [docs/bitbucket-pipelines.md](docs/bitbucket-pipelines.md).
 
 ## VS Code Extension

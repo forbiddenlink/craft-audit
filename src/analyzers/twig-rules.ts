@@ -9,6 +9,40 @@ import type { Fix } from '../types';
 import { lexTemplate, type LexedTemplate, type TemplateNode, type Token } from './twig-lexer';
 import { TEMPLATE_PATTERNS, isTemplatePattern } from '../core/template-patterns';
 
+/** `variable.field.one()` style relation load on a variable the template does not define itself. */
+export interface RelationAccess {
+  variable: string;
+  field: string;
+  terminal: string;
+  line: number;
+}
+
+export interface IncludeLoop {
+  variable: string;
+  queryLine: number;
+  eagerHandles: string[];
+  eagerUnknown: boolean;
+}
+
+/** An include, embed or include() of a literal template name. */
+export interface IncludeSite {
+  target: string;
+  line: number;
+  code: string;
+  /** The including template's variables are not passed (`only`, `with_context = false`). */
+  only: boolean;
+  /** Variables set by the include's hash: name in the target -> variable name here. */
+  withNames: Record<string, string>;
+  /** Loops around the include, outermost first. */
+  loops: IncludeLoop[];
+}
+
+/** What other templates need to know about this one for cross-file checks. */
+export interface TemplateFacts {
+  accesses: RelationAccess[];
+  includes: IncludeSite[];
+}
+
 export interface RawTemplateIssue {
   severity: 'high' | 'medium' | 'low' | 'info';
   pattern: string;
@@ -214,7 +248,7 @@ class TemplateAnalysis {
     }
   }
 
-  private isSuppressed(line: number, pattern: string): boolean {
+  isSuppressed(line: number, pattern: string): boolean {
     const rules = this.suppressions.get(line);
     if (!rules) return false;
     if (rules.length === 0) return true;
@@ -235,7 +269,7 @@ class TemplateAnalysis {
   }
 }
 
-function checkLoops(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
+function checkLoops(analysis: TemplateAnalysis, lexed: LexedTemplate): Loop[] {
   const { nodes, source } = lexed;
   const assignments = new Map<string, QuerySource>();
   const loops: Loop[] = [];
@@ -336,6 +370,19 @@ function checkLoops(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
       code: `with() on lines: ${withLines.join(', ')} | eagerly() on lines: ${eagerlyLines.join(', ')}`,
     });
   }
+  return loops;
+}
+
+/** `name.field.method()...` starting at i: the field and the methods chained on it. */
+function relationChainAt(tokens: Token[], i: number): { variable: string; field: string; methods: string[] } | undefined {
+  if (!pathAt(tokens, i, [tokens[i]?.value]) || !isPunct(tokens[i + 1], '.') || !isName(tokens[i + 2])) return undefined;
+  const methods: string[] = [];
+  let j = i + 3;
+  while (isPunct(tokens[j], '.') && isName(tokens[j + 1]) && isPunct(tokens[j + 2], '(')) {
+    methods.push(tokens[j + 1].value);
+    j = closingIndex(tokens, j + 2) + 1;
+  }
+  return { variable: tokens[i].value, field: tokens[i + 2].value, methods };
 }
 
 /** Reports `item.field.one()` style relation access inside a loop whose query does not eager-load `field`. */
@@ -358,14 +405,9 @@ function checkRelationAccess(
     const tokens = node.tokens;
 
     for (let i = 0; i < tokens.length; i++) {
-      if (!pathAt(tokens, i, [loop.variable]) || !isPunct(tokens[i + 1], '.') || !isName(tokens[i + 2])) continue;
-      const field = tokens[i + 2].value;
-      const methods: string[] = [];
-      let j = i + 3;
-      while (isPunct(tokens[j], '.') && isName(tokens[j + 1]) && isPunct(tokens[j + 2], '(')) {
-        methods.push(tokens[j + 1].value);
-        j = closingIndex(tokens, j + 2) + 1;
-      }
+      const chain = relationChainAt(tokens, i);
+      if (!chain || chain.variable !== loop.variable) continue;
+      const { field, methods } = chain;
 
       if (methods.includes('eagerly')) {
         eagerlyLines.push(tokens[i].line);
@@ -653,6 +695,55 @@ function checkHtml(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
   }
 }
 
+const SESSION_TAGS = new Set(['requireLogin', 'requireGuest', 'requireAdmin', 'requirePermission']);
+
+/** What makes a node's output differ per visitor, or undefined. */
+function perVisitorReason(node: TemplateNode): string | undefined {
+  const { tokens } = node;
+  if (node.tagName && SESSION_TAGS.has(node.tagName)) return `{% ${node.tagName} %}`;
+  if (tokens.some((t) => isName(t, 'currentUser'))) return 'currentUser';
+  const csrf = tokens.find((t) => isName(t) && CSRF_NAMES.has(t.value));
+  // csrfInput({ async: true }) renders a placeholder that is filled in per visitor after load.
+  if (csrf && !tokens.some((t) => isName(t, 'async'))) return `${csrf.value}()`;
+  if (findPath(tokens, ['craft', 'app', 'session']) !== -1) return 'craft.app.session';
+  if (referencesRequest(tokens)) return 'craft.app.request';
+  return undefined;
+}
+
+/**
+ * {% cache %} stores the first visitor's output and serves it to everyone, so
+ * per-visitor content inside it leaks one person's data, or CSRF token, to the
+ * next. A cache tag whose own conditions or key mention currentUser is
+ * already varying per user and is left alone.
+ */
+function checkCacheBlocks(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
+  const open: { line: number; reported: boolean; perUser: boolean }[] = [];
+  for (const node of lexed.nodes) {
+    if (node.kind !== 'tag' && node.kind !== 'output') continue;
+    if (node.tagName === 'cache') {
+      open.push({ line: node.line, reported: false, perUser: node.tokens.some((t) => isName(t, 'currentUser')) });
+      continue;
+    }
+    if (node.tagName === 'endcache') {
+      open.pop();
+      continue;
+    }
+    const block = open[open.length - 1];
+    if (!block || block.reported || block.perUser) continue;
+    const reason = perVisitorReason(node);
+    if (!reason) continue;
+    block.reported = true;
+    analysis.report({
+      severity: 'high',
+      pattern: 'cache-user-specific',
+      line: node.line,
+      message: `${reason} inside the {% cache %} block on line ${block.line}: the first visitor's version is cached and shown to everyone`,
+      suggestion:
+        'Move per-visitor output outside the cache block, add "unless currentUser" to the cache tag, or use csrfInput({ async: true }) for forms.',
+    });
+  }
+}
+
 function checkForms(analysis: TemplateAnalysis, lexed: LexedTemplate, html: string): void {
   for (const match of html.matchAll(/<form\b[^>]*>/gi)) {
     const openTag = match[0];
@@ -686,16 +777,191 @@ function checkForms(analysis: TemplateAnalysis, lexed: LexedTemplate, html: stri
 }
 
 // ---------------------------------------------------------------------------
+// Cross-file facts
 
-export function analyzeTemplateSource(source: string, file: string): RawTemplateIssue[] {
+/** Top-level comma-separated arguments between tokens[open] and its closing bracket. */
+function splitArguments(tokens: Token[], open: number): Token[][] {
+  const close = closingIndex(tokens, open);
+  const args: Token[][] = [];
+  let current: Token[] = [];
+  let depth = 0;
+  for (let i = open + 1; i < close; i++) {
+    const t = tokens[i];
+    if (t.type === 'punctuation' && '([{'.includes(t.value)) depth++;
+    else if (t.type === 'punctuation' && ')]}'.includes(t.value)) depth--;
+    if (depth === 0 && isPunct(t, ',')) {
+      args.push(current);
+      current = [];
+    } else {
+      current.push(t);
+    }
+  }
+  if (current.length > 0) args.push(current);
+  return args;
+}
+
+/** `{ card: entry, title: 'x' }` -> { card: 'entry' }. Only plain variable values are kept. */
+function hashVariables(tokens: Token[], open: number): Record<string, string> {
+  const names: Record<string, string> = {};
+  for (const entry of splitArguments(tokens, open)) {
+    const key = entry[0];
+    if (!key || !isPunct(entry[1], ':') || entry.length !== 3 || !isName(entry[2])) continue;
+    const keyName = key.type === 'string' ? key.text : isName(key) ? key.value : undefined;
+    if (keyName) names[keyName] = entry[2].value;
+  }
+  return names;
+}
+
+function isFalseArgument(arg: Token[]): boolean {
+  if (arg.length === 1) return isName(arg[0], 'false');
+  return arg.length === 3 && isName(arg[0], 'with_context') && (isPunct(arg[1], '=') || isPunct(arg[1], ':')) && isName(arg[2], 'false');
+}
+
+function collectFacts(analysis: TemplateAnalysis, lexed: LexedTemplate, loops: Loop[]): TemplateFacts {
+  const { nodes } = lexed;
+  // Variables this template binds itself are not the includer's.
+  const local = new Set<string>(loops.map((l) => l.variable));
+  for (const node of nodes) {
+    if (node.kind === 'tag' && node.tagName === 'set' && isName(node.tokens[1])) local.add(node.tokens[1].value);
+  }
+
+  const accesses: RelationAccess[] = [];
+  const includes: IncludeSite[] = [];
+  const loopsAround = (index: number): IncludeLoop[] =>
+    loops
+      .filter((l) => index > l.nodeIndex && index < l.endIndex)
+      .map((l) => {
+        const eager = eagerLoadedHandles(l.source.tokens);
+        return { variable: l.variable, queryLine: l.source.line || l.forLine, eagerHandles: [...eager.handles], eagerUnknown: eager.unknown };
+      });
+  const addInclude = (site: Omit<IncludeSite, 'code' | 'loops'>, index: number): void => {
+    if (analysis.isSuppressed(site.line, 'n+1')) return;
+    includes.push({ ...site, code: analysis.codeAt(site.line), loops: loopsAround(index) });
+  };
+
+  nodes.forEach((node, index) => {
+    if (node.kind !== 'output' && node.kind !== 'tag') return;
+    const tokens = node.tokens;
+
+    if ((node.tagName === 'include' || node.tagName === 'embed') && tokens[1]?.type === 'string' && tokens[1].text) {
+      const withIndex = tokens.findIndex((t, i) => i > 1 && isName(t, 'with'));
+      addInclude(
+        {
+          target: tokens[1].text,
+          line: node.line,
+          only: tokens.some((t, i) => i > 1 && isName(t, 'only')),
+          withNames: withIndex !== -1 && isPunct(tokens[withIndex + 1], '{') ? hashVariables(tokens, withIndex + 1) : {},
+        },
+        index
+      );
+    }
+
+    for (let i = 0; i < tokens.length; i++) {
+      if (isFunctionCall(tokens, i, 'include')) {
+        const args = splitArguments(tokens, i + 1);
+        const name = args[0];
+        if (name?.length === 1 && name[0].type === 'string' && name[0].text) {
+          const hash = args[1];
+          addInclude(
+            {
+              target: name[0].text,
+              line: tokens[i].line,
+              only: args.slice(1).some(isFalseArgument),
+              withNames: hash && isPunct(hash[0], '{') ? hashVariables(hash, 0) : {},
+            },
+            index
+          );
+        }
+      }
+
+      const chain = relationChainAt(tokens, i);
+      if (!chain || local.has(chain.variable) || chain.methods.includes('eagerly')) continue;
+      const terminal = chain.methods.find((m) => RELATION_METHODS.has(m));
+      if (!terminal || NON_RELATION_FIELDS.has(chain.field)) continue;
+      const line = tokens[i].line;
+      if (analysis.isSuppressed(line, 'n+1')) continue;
+      accesses.push({ variable: chain.variable, field: chain.field, terminal, line });
+    }
+  });
+
+  return { accesses, includes };
+}
+
+/** Names the included template sees for the includer's `bound` variables. */
+function passedNames(site: IncludeSite, bound: Set<string>): Set<string> {
+  const passed = new Set<string>();
+  if (!site.only) for (const name of bound) if (!(name in site.withNames)) passed.add(name);
+  for (const [name, value] of Object.entries(site.withNames)) if (bound.has(value)) passed.add(name);
+  return passed;
+}
+
+const MAX_INCLUDE_DEPTH = 5;
+
+/**
+ * Reports N+1 queries that happen in an included template: a loop includes a
+ * partial, and the partial loads a relation on the loop's element. Findings
+ * are placed on the include line, where the loop and its query are.
+ */
+export function crossFileRelationIssues(factsByFile: Map<string, TemplateFacts>): RawTemplateIssue[] {
+  const resolve = (target: string): string | undefined => {
+    const name = target.replace(/^\.?\//, '');
+    return [name, `${name}.twig`, `${name}.html`, `${name}/index.twig`, `${name}/index.html`].find((candidate) => factsByFile.has(candidate));
+  };
+
+  type Hit = RelationAccess & { file: string };
+  const collect = (file: string | undefined, bound: Set<string>, depth: number, visited: Set<string>): Hit[] => {
+    if (!file || bound.size === 0 || depth > MAX_INCLUDE_DEPTH) return [];
+    const key = `${file}|${[...bound].sort().join(',')}`;
+    if (visited.has(key)) return [];
+    visited.add(key);
+    const facts = factsByFile.get(file)!;
+    const hits: Hit[] = facts.accesses.filter((a) => bound.has(a.variable)).map((a) => ({ ...a, file }));
+    for (const site of facts.includes) hits.push(...collect(resolve(site.target), passedNames(site, bound), depth + 1, visited));
+    return hits;
+  };
+
+  const issues: RawTemplateIssue[] = [];
+  for (const [file, facts] of factsByFile) {
+    for (const site of facts.includes) {
+      const seen = new Set<string>();
+      for (const loop of site.loops) {
+        for (const hit of collect(resolve(site.target), passedNames(site, new Set([loop.variable])), 1, new Set())) {
+          if (loop.eagerUnknown || loop.eagerHandles.includes(hit.field)) continue;
+          const key = `${hit.file}:${hit.field}:${hit.terminal}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          issues.push({
+            severity: 'high',
+            pattern: 'n+1',
+            file,
+            line: site.line,
+            code: site.code,
+            message: `Potential N+1 query: ${hit.variable}.${hit.field}.${hit.terminal}() in ${hit.file} (line ${hit.line}) runs once per ${loop.variable} in this loop`,
+            suggestion: `Add .with(['${hit.field}']) to the query on line ${loop.queryLine}, or use .eagerly() in ${hit.file}: ${hit.variable}.${hit.field}.eagerly().${hit.terminal}()`,
+          });
+        }
+      }
+    }
+  }
+  return issues;
+}
+
+// ---------------------------------------------------------------------------
+
+export function analyzeTemplate(source: string, file: string): { issues: RawTemplateIssue[]; facts: TemplateFacts } {
   const lexed = lexTemplate(source);
   const analysis = new TemplateAnalysis(lexed, file);
 
-  checkLoops(analysis, lexed);
+  const loops = checkLoops(analysis, lexed);
   for (const node of lexed.nodes) {
     if (node.kind === 'output' || node.kind === 'tag') checkCodeNode(analysis, node, lexed);
   }
   checkHtml(analysis, lexed);
+  checkCacheBlocks(analysis, lexed);
 
-  return analysis.issues.sort((a, b) => a.line - b.line);
+  return { issues: analysis.issues.sort((a, b) => a.line - b.line), facts: collectFacts(analysis, lexed, loops) };
+}
+
+export function analyzeTemplateSource(source: string, file: string): RawTemplateIssue[] {
+  return analyzeTemplate(source, file).issues;
 }

@@ -29,7 +29,12 @@ export interface Advisory {
   url: string;
   /** On the CISA Known Exploited Vulnerabilities catalog. */
   kev?: true;
+  /** FIRST EPSS probability (0-1) of exploitation in the next 30 days, as GitHub reports it. */
+  epss?: number;
 }
+
+/** EPSS probability at which an advisory is treated as likely to be exploited. */
+export const LIKELY_EXPLOITED_EPSS = 0.1;
 
 export const ADVISORIES_PATH = path.resolve(__dirname, '../../data/advisories.json');
 
@@ -82,13 +87,22 @@ export function findAdvisories(
   return hits;
 }
 
-/** Actively exploited vulnerabilities rank as critical whatever their CVSS score. */
+/**
+ * Actively exploited vulnerabilities rank as critical whatever their CVSS
+ * score; ones EPSS rates as likely to be exploited rank at least high.
+ */
 export function effectiveSeverity(advisory: Advisory): Severity {
-  return advisory.kev ? 'critical' : advisory.severity;
+  if (advisory.kev) return 'critical';
+  const likely = (advisory.epss ?? 0) >= LIKELY_EXPLOITED_EPSS;
+  return likely && (advisory.severity === 'medium' || advisory.severity === 'low') ? 'high' : advisory.severity;
 }
 
-export function kevNote(advisory: Advisory): string {
-  return advisory.kev ? ' CISA lists it as actively exploited.' : '';
+export function exploitNote(advisory: Advisory): string {
+  if (advisory.kev) return ' CISA lists it as actively exploited.';
+  if ((advisory.epss ?? 0) >= LIKELY_EXPLOITED_EPSS) {
+    return ` EPSS rates a ${Math.round(advisory.epss! * 100)}% chance of exploitation in the next 30 days.`;
+  }
+  return '';
 }
 
 export function fixSuggestion(pkg: string, advisory: Advisory, range: AdvisoryRange): string {

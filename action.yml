@@ -1,0 +1,84 @@
+name: Craft Audit
+description: Audit a Craft CMS project for N+1 queries, template security, known CVEs and configuration risks, with SARIF for GitHub Code Scanning.
+author: forbiddenlink
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  path:
+    description: Path to the Craft project, relative to the workspace.
+    default: .
+  output-file:
+    description: Where to write the SARIF report.
+    default: craft-audit.sarif
+  exit-threshold:
+    description: Fail the step when an issue at this severity or above is found (none, critical, high, medium, low, info).
+    default: high
+  args:
+    description: Extra arguments for `craft-audit audit`, such as `--preset strict` or `--changed-only`.
+    default: ''
+  upload-sarif:
+    description: 'Upload the report to GitHub Code Scanning. The job needs the security-events: write permission.'
+    default: 'true'
+  node-version:
+    description: Node.js version used to build and run craft-audit.
+    default: '22'
+
+outputs:
+  sarif-file:
+    description: Path to the SARIF report.
+    value: ${{ steps.audit.outputs.sarif-file }}
+  exit-code:
+    description: Exit code of the audit (0 when nothing reached the threshold).
+    value: ${{ steps.audit.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Build craft-audit
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        corepack enable
+        pnpm install --frozen-lockfile
+        pnpm run build
+
+    - name: Run audit
+      id: audit
+      shell: bash
+      env:
+        CRAFT_AUDIT_CLI: ${{ github.action_path }}/dist/cli.js
+        AUDIT_PATH: ${{ inputs.path }}
+        OUTPUT_FILE: ${{ inputs.output-file }}
+        EXIT_THRESHOLD: ${{ inputs.exit-threshold }}
+        EXTRA_ARGS: ${{ inputs.args }}
+      run: |
+        # EXTRA_ARGS is split on whitespace on purpose; it comes from the workflow author.
+        # shellcheck disable=SC2086
+        set +e
+        node "$CRAFT_AUDIT_CLI" audit "$AUDIT_PATH" \
+          --output sarif --output-file "$OUTPUT_FILE" \
+          --exit-threshold "$EXIT_THRESHOLD" $EXTRA_ARGS
+        code=$?
+        set -e
+        echo "sarif-file=$OUTPUT_FILE" >> "$GITHUB_OUTPUT"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true' && hashFiles(inputs.output-file) != ''
+      uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      with:
+        sarif_file: ${{ inputs.output-file }}
+        category: craft-audit
+
+    - name: Apply exit threshold
+      shell: bash
+      env:
+        CODE: ${{ steps.audit.outputs.exit-code }}
+      run: exit "$CODE"

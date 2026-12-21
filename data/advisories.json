@@ -11,7 +11,8 @@
         "fixedIn": "3.9.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-px8v-hxxx-2rgh"
+    "url": "https://github.com/advisories/GHSA-px8v-hxxx-2rgh",
+    "epss": 0.01029
   },
   {
     "id": "CVE-2024-5658",
@@ -25,7 +26,8 @@
         "fixedIn": "3.3.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-96qm-hwhp-2rm8"
+    "url": "https://github.com/advisories/GHSA-96qm-hwhp-2rm8",
+    "epss": 0.00588
   },
   {
     "id": "CVE-2024-5657",
@@ -39,7 +41,8 @@
         "fixedIn": "3.3.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3p4x-grpm-xw58"
+    "url": "https://github.com/advisories/GHSA-3p4x-grpm-xw58",
+    "epss": 0.00832
   },
   {
     "id": "CVE-2026-84361",
@@ -57,7 +60,8 @@
         "fixedIn": "2.2.30"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-rvx4-ffvw-m9q3"
+    "url": "https://github.com/advisories/GHSA-rvx4-ffvw-m9q3",
+    "epss": 0.00502
   },
   {
     "id": "CVE-2026-59948",
@@ -75,7 +79,8 @@
         "fixedIn": "2.2.29"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-499r-g7pc-vmp9"
+    "url": "https://github.com/advisories/GHSA-499r-g7pc-vmp9",
+    "epss": 0.00138
   },
   {
     "id": "CVE-2026-59947",
@@ -93,7 +98,8 @@
         "fixedIn": "2.2.29"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g6xq-892h-64w3"
+    "url": "https://github.com/advisories/GHSA-g6xq-892h-64w3",
+    "epss": 0.0012
   },
   {
     "id": "CVE-2026-59946",
@@ -111,7 +117,8 @@
         "fixedIn": "2.2.29"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gjfg-22fp-rrxx"
+    "url": "https://github.com/advisories/GHSA-gjfg-22fp-rrxx",
+    "epss": 0.00141
   },
   {
     "id": "CVE-2026-59944",
@@ -129,7 +136,8 @@
         "fixedIn": "2.2.30"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-96h3-5x6v-m776"
+    "url": "https://github.com/advisories/GHSA-96h3-5x6v-m776",
+    "epss": 0.0047
   },
   {
     "id": "CVE-2026-45793",
@@ -151,7 +159,8 @@
         "fixedIn": "1.10.28"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f9f8-rm49-7jv2"
+    "url": "https://github.com/advisories/GHSA-f9f8-rm49-7jv2",
+    "epss": 0.00797
   },
   {
     "id": "CVE-2026-40261",
@@ -169,7 +178,8 @@
         "fixedIn": "2.2.27"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gqw4-4w2p-838q"
+    "url": "https://github.com/advisories/GHSA-gqw4-4w2p-838q",
+    "epss": 0.01863
   },
   {
     "id": "CVE-2026-40176",
@@ -187,7 +197,8 @@
         "fixedIn": "2.2.27"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wg36-wvj6-r67p"
+    "url": "https://github.com/advisories/GHSA-wg36-wvj6-r67p",
+    "epss": 0.01154
   },
   {
     "id": "CVE-2025-67746",
@@ -205,7 +216,8 @@
         "fixedIn": "2.9.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-59pp-r3rg-353g"
+    "url": "https://github.com/advisories/GHSA-59pp-r3rg-353g",
+    "epss": 0.00486
   },
   {
     "id": "CVE-2024-35242",
@@ -223,7 +235,8 @@
         "fixedIn": "2.7.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v9qv-c7wm-wgmf"
+    "url": "https://github.com/advisories/GHSA-v9qv-c7wm-wgmf",
+    "epss": 0.03255
   },
   {
     "id": "CVE-2024-35241",
@@ -241,7 +254,8 @@
         "fixedIn": "2.7.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-47f6-5gq3-vx9c"
+    "url": "https://github.com/advisories/GHSA-47f6-5gq3-vx9c",
+    "epss": 0.01041
   },
   {
     "id": "CVE-2024-24821",
@@ -259,7 +273,8 @@
         "fixedIn": "2.7.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7c6p-848j-wh5h"
+    "url": "https://github.com/advisories/GHSA-7c6p-848j-wh5h",
+    "epss": 0.00303
   },
   {
     "id": "CVE-2023-43655",
@@ -281,7 +296,8 @@
         "fixedIn": "2.6.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jm6m-4632-36hf"
+    "url": "https://github.com/advisories/GHSA-jm6m-4632-36hf",
+    "epss": 0.01532
   },
   {
     "id": "CVE-2022-24828",
@@ -303,7 +319,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x7cr-6qr6-2hh6"
+    "url": "https://github.com/advisories/GHSA-x7cr-6qr6-2hh6",
+    "epss": 0.01886
   },
   {
     "id": "CVE-2021-41116",
@@ -321,7 +338,8 @@
         "fixedIn": "2.1.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-frqg-7g38-6gcf"
+    "url": "https://github.com/advisories/GHSA-frqg-7g38-6gcf",
+    "epss": 0.02825
   },
   {
     "id": "CVE-2021-29472",
@@ -339,7 +357,8 @@
         "fixedIn": "2.0.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h5h8-pc6h-jvvx"
+    "url": "https://github.com/advisories/GHSA-h5h8-pc6h-jvvx",
+    "epss": 0.04714
   },
   {
     "id": "CVE-2015-8371",
@@ -353,7 +372,8 @@
         "fixedIn": "1.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-725m-w832-q973"
+    "url": "https://github.com/advisories/GHSA-725m-w832-q973",
+    "epss": 0.00723
   },
   {
     "id": "CVE-2026-32265",
@@ -367,7 +387,8 @@
         "fixedIn": "2.2.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hwj7-4vgc-j3v9"
+    "url": "https://github.com/advisories/GHSA-hwj7-4vgc-j3v9",
+    "epss": 0.00381
   },
   {
     "id": "CVE-2026-32268",
@@ -381,7 +402,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q6fm-p73f-x862"
+    "url": "https://github.com/advisories/GHSA-q6fm-p73f-x862",
+    "epss": 0.00386
   },
   {
     "id": "GHSA-wg23-69c2-gjc8",
@@ -451,7 +473,8 @@
         "fixedIn": "5.10.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xxpx-f366-4xpq"
+    "url": "https://github.com/advisories/GHSA-xxpx-f366-4xpq",
+    "epss": 0.00194
   },
   {
     "id": "CVE-2026-72783",
@@ -469,7 +492,8 @@
         "fixedIn": "4.18.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7hxc-f267-h5q7"
+    "url": "https://github.com/advisories/GHSA-7hxc-f267-h5q7",
+    "epss": 0.00148
   },
   {
     "id": "CVE-2026-72782",
@@ -487,7 +511,8 @@
         "fixedIn": "4.18.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-596p-6jv8-775v"
+    "url": "https://github.com/advisories/GHSA-596p-6jv8-775v",
+    "epss": 0.00227
   },
   {
     "id": "CVE-2026-72781",
@@ -505,7 +530,8 @@
         "fixedIn": "4.18.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f5wm-88jv-g5hx"
+    "url": "https://github.com/advisories/GHSA-f5wm-88jv-g5hx",
+    "epss": 0.00539
   },
   {
     "id": "CVE-2026-72779",
@@ -523,7 +549,8 @@
         "fixedIn": "4.18.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-957r-qf9p-67xw"
+    "url": "https://github.com/advisories/GHSA-957r-qf9p-67xw",
+    "epss": 0.00218
   },
   {
     "id": "CVE-2026-72778",
@@ -541,7 +568,8 @@
         "fixedIn": "4.18.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-265m-7826-wjqm"
+    "url": "https://github.com/advisories/GHSA-265m-7826-wjqm",
+    "epss": 0.00447
   },
   {
     "id": "CVE-2026-56394",
@@ -559,7 +587,8 @@
         "fixedIn": "5.9.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c43v-4cr8-6mvp"
+    "url": "https://github.com/advisories/GHSA-c43v-4cr8-6mvp",
+    "epss": 0.00349
   },
   {
     "id": "CVE-2026-56393",
@@ -577,7 +606,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4mgv-366x-qxvx"
+    "url": "https://github.com/advisories/GHSA-4mgv-366x-qxvx",
+    "epss": 0.00225
   },
   {
     "id": "CVE-2026-56385",
@@ -595,7 +625,8 @@
         "fixedIn": "4.17.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-44px-qjjc-xrhq"
+    "url": "https://github.com/advisories/GHSA-44px-qjjc-xrhq",
+    "epss": 0.00222
   },
   {
     "id": "CVE-2026-56384",
@@ -613,7 +644,8 @@
         "fixedIn": "5.9.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x76w-8c62-48mg"
+    "url": "https://github.com/advisories/GHSA-x76w-8c62-48mg",
+    "epss": 0.00193
   },
   {
     "id": "CVE-2026-56383",
@@ -631,7 +663,8 @@
         "fixedIn": "5.8.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6j87-m5qx-9fqp"
+    "url": "https://github.com/advisories/GHSA-6j87-m5qx-9fqp",
+    "epss": 0.00218
   },
   {
     "id": "CVE-2026-56382",
@@ -645,7 +678,8 @@
         "fixedIn": "5.9.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-86vw-x4ww-x467"
+    "url": "https://github.com/advisories/GHSA-86vw-x4ww-x467",
+    "epss": 0.00676
   },
   {
     "id": "CVE-2026-56381",
@@ -659,7 +693,8 @@
         "fixedIn": "5.8.22"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g3hp-vvqf-8vw6"
+    "url": "https://github.com/advisories/GHSA-g3hp-vvqf-8vw6",
+    "epss": 0.00181
   },
   {
     "id": "CVE-2026-55794",
@@ -673,7 +708,8 @@
         "fixedIn": "5.10.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f74w-488g-8x5r"
+    "url": "https://github.com/advisories/GHSA-f74w-488g-8x5r",
+    "epss": 0.00293
   },
   {
     "id": "CVE-2026-55793",
@@ -687,7 +723,8 @@
         "fixedIn": "5.9.53"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xrqc-p465-2xvg"
+    "url": "https://github.com/advisories/GHSA-xrqc-p465-2xvg",
+    "epss": 0.00318
   },
   {
     "id": "CVE-2026-55792",
@@ -705,7 +742,8 @@
         "fixedIn": "5.10.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-287w-mxq6-x2cp"
+    "url": "https://github.com/advisories/GHSA-287w-mxq6-x2cp",
+    "epss": 0.00333
   },
   {
     "id": "CVE-2026-55791",
@@ -723,7 +761,8 @@
         "fixedIn": "4.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c55v-343g-5xff"
+    "url": "https://github.com/advisories/GHSA-c55v-343g-5xff",
+    "epss": 0.00331
   },
   {
     "id": "CVE-2026-55790",
@@ -741,7 +780,8 @@
         "fixedIn": "4.17.16"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-24x4-j6x9-rfw5"
+    "url": "https://github.com/advisories/GHSA-24x4-j6x9-rfw5",
+    "epss": 0.00311
   },
   {
     "id": "CVE-2026-50284",
@@ -759,7 +799,8 @@
         "fixedIn": "4.17.15"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7h62-6v23-v8fm"
+    "url": "https://github.com/advisories/GHSA-7h62-6v23-v8fm",
+    "epss": 0.00249
   },
   {
     "id": "CVE-2026-50283",
@@ -777,7 +818,8 @@
         "fixedIn": "4.17.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qh45-9g5p-m2v4"
+    "url": "https://github.com/advisories/GHSA-qh45-9g5p-m2v4",
+    "epss": 0.00265
   },
   {
     "id": "CVE-2026-50282",
@@ -795,7 +837,8 @@
         "fixedIn": "4.17.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3w32-23wj-rxg3"
+    "url": "https://github.com/advisories/GHSA-3w32-23wj-rxg3",
+    "epss": 0.00215
   },
   {
     "id": "CVE-2026-50281",
@@ -809,7 +852,8 @@
         "fixedIn": "5.9.21"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x5m4-g2cq-52pq"
+    "url": "https://github.com/advisories/GHSA-x5m4-g2cq-52pq",
+    "epss": 0.00263
   },
   {
     "id": "CVE-2026-50280",
@@ -823,7 +867,8 @@
         "fixedIn": "5.9.21"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-43cq-c2gq-pfpw"
+    "url": "https://github.com/advisories/GHSA-43cq-c2gq-pfpw",
+    "epss": 0.00273
   },
   {
     "id": "CVE-2026-50279",
@@ -837,7 +882,8 @@
         "fixedIn": "5.9.21"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qq2c-2q8j-jh27"
+    "url": "https://github.com/advisories/GHSA-qq2c-2q8j-jh27",
+    "epss": 0.00245
   },
   {
     "id": "CVE-2026-44012",
@@ -851,7 +897,8 @@
         "fixedIn": "5.9.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-33m5-hqp9-97pw"
+    "url": "https://github.com/advisories/GHSA-33m5-hqp9-97pw",
+    "epss": 0.0035
   },
   {
     "id": "CVE-2026-44011",
@@ -869,7 +916,8 @@
         "fixedIn": "5.9.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qrgm-p9w5-rrfw"
+    "url": "https://github.com/advisories/GHSA-qrgm-p9w5-rrfw",
+    "epss": 0.00645
   },
   {
     "id": "CVE-2026-44010",
@@ -887,7 +935,8 @@
         "fixedIn": "4.17.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gj2p-p9m4-c8gw"
+    "url": "https://github.com/advisories/GHSA-gj2p-p9m4-c8gw",
+    "epss": 0.00428
   },
   {
     "id": "CVE-2026-41130",
@@ -905,7 +954,8 @@
         "fixedIn": "4.17.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-95wr-3f2v-v2wh"
+    "url": "https://github.com/advisories/GHSA-95wr-3f2v-v2wh",
+    "epss": 0.01015
   },
   {
     "id": "CVE-2026-41129",
@@ -923,7 +973,8 @@
         "fixedIn": "4.17.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3m9m-24vh-39wx"
+    "url": "https://github.com/advisories/GHSA-3m9m-24vh-39wx",
+    "epss": 0.00292
   },
   {
     "id": "CVE-2026-41128",
@@ -937,7 +988,8 @@
         "fixedIn": "5.9.15"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jq2f-59pj-p3m3"
+    "url": "https://github.com/advisories/GHSA-jq2f-59pj-p3m3",
+    "epss": 0.00264
   },
   {
     "id": "CVE-2026-33162",
@@ -951,7 +1003,8 @@
         "fixedIn": "5.9.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f582-6gf6-gx4g"
+    "url": "https://github.com/advisories/GHSA-f582-6gf6-gx4g",
+    "epss": 0.00313
   },
   {
     "id": "CVE-2026-33161",
@@ -969,7 +1022,8 @@
         "fixedIn": "4.17.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vgjg-248p-rfm2"
+    "url": "https://github.com/advisories/GHSA-vgjg-248p-rfm2",
+    "epss": 0.00251
   },
   {
     "id": "CVE-2026-33160",
@@ -987,7 +1041,8 @@
         "fixedIn": "4.17.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5pgf-h923-m958"
+    "url": "https://github.com/advisories/GHSA-5pgf-h923-m958",
+    "epss": 0.00386
   },
   {
     "id": "CVE-2026-33159",
@@ -1005,7 +1060,8 @@
         "fixedIn": "4.17.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6mrr-q3pj-h53w"
+    "url": "https://github.com/advisories/GHSA-6mrr-q3pj-h53w",
+    "epss": 0.00405
   },
   {
     "id": "CVE-2026-33158",
@@ -1023,7 +1079,8 @@
         "fixedIn": "5.9.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3pvf-vxrv-hh9c"
+    "url": "https://github.com/advisories/GHSA-3pvf-vxrv-hh9c",
+    "epss": 0.00383
   },
   {
     "id": "CVE-2026-33157",
@@ -1037,7 +1094,8 @@
         "fixedIn": "5.9.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2fph-6v5w-89hh"
+    "url": "https://github.com/advisories/GHSA-2fph-6v5w-89hh",
+    "epss": 0.01219
   },
   {
     "id": "CVE-2026-33051",
@@ -1051,7 +1109,8 @@
         "fixedIn": "5.9.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3x4w-mxpf-fhqq"
+    "url": "https://github.com/advisories/GHSA-3x4w-mxpf-fhqq",
+    "epss": 0.00276
   },
   {
     "id": "CVE-2026-32267",
@@ -1069,7 +1128,8 @@
         "fixedIn": "5.9.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cc7p-2j3x-x7xf"
+    "url": "https://github.com/advisories/GHSA-cc7p-2j3x-x7xf",
+    "epss": 0.09555
   },
   {
     "id": "CVE-2026-32264",
@@ -1087,7 +1147,8 @@
         "fixedIn": "5.9.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4484-8v2f-5748"
+    "url": "https://github.com/advisories/GHSA-4484-8v2f-5748",
+    "epss": 0.00585
   },
   {
     "id": "CVE-2026-32263",
@@ -1101,7 +1162,8 @@
         "fixedIn": "5.9.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qx2q-q59v-wf3j"
+    "url": "https://github.com/advisories/GHSA-qx2q-q59v-wf3j",
+    "epss": 0.00566
   },
   {
     "id": "CVE-2026-32262",
@@ -1119,7 +1181,8 @@
         "fixedIn": "5.9.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-472v-j2g4-g9h2"
+    "url": "https://github.com/advisories/GHSA-472v-j2g4-g9h2",
+    "epss": 0.00323
   },
   {
     "id": "CVE-2026-31859",
@@ -1137,7 +1200,8 @@
         "fixedIn": "5.9.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fvwq-45qv-xvhv"
+    "url": "https://github.com/advisories/GHSA-fvwq-45qv-xvhv",
+    "epss": 0.00221
   },
   {
     "id": "CVE-2026-31858",
@@ -1151,7 +1215,8 @@
         "fixedIn": "5.9.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g7j6-fmwx-7vp8"
+    "url": "https://github.com/advisories/GHSA-g7j6-fmwx-7vp8",
+    "epss": 0.00407
   },
   {
     "id": "CVE-2026-31857",
@@ -1169,7 +1234,8 @@
         "fixedIn": "4.17.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fp5j-j7j4-mcxc"
+    "url": "https://github.com/advisories/GHSA-fp5j-j7j4-mcxc",
+    "epss": 0.01102
   },
   {
     "id": "CVE-2026-29113",
@@ -1187,7 +1253,8 @@
         "fixedIn": "5.9.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vg3j-hpm9-8v5v"
+    "url": "https://github.com/advisories/GHSA-vg3j-hpm9-8v5v",
+    "epss": 0.002
   },
   {
     "id": "CVE-2026-29069",
@@ -1205,7 +1272,8 @@
         "fixedIn": "4.17.0-beta.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-234q-vvw3-mrfq"
+    "url": "https://github.com/advisories/GHSA-234q-vvw3-mrfq",
+    "epss": 0.00325
   },
   {
     "id": "CVE-2026-28784",
@@ -1223,7 +1291,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qc86-q28f-ggww"
+    "url": "https://github.com/advisories/GHSA-qc86-q28f-ggww",
+    "epss": 0.00575
   },
   {
     "id": "CVE-2026-28783",
@@ -1241,7 +1310,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5fvc-7894-ghp4"
+    "url": "https://github.com/advisories/GHSA-5fvc-7894-ghp4",
+    "epss": 0.00505
   },
   {
     "id": "CVE-2026-28782",
@@ -1259,7 +1329,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jxm3-pmm2-9gf6"
+    "url": "https://github.com/advisories/GHSA-jxm3-pmm2-9gf6",
+    "epss": 0.00278
   },
   {
     "id": "CVE-2026-28781",
@@ -1277,7 +1348,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2xfc-g69j-x2mp"
+    "url": "https://github.com/advisories/GHSA-2xfc-g69j-x2mp",
+    "epss": 0.00397
   },
   {
     "id": "CVE-2026-28697",
@@ -1295,7 +1367,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v47q-jxvr-p68x"
+    "url": "https://github.com/advisories/GHSA-v47q-jxvr-p68x",
+    "epss": 0.0117
   },
   {
     "id": "CVE-2026-28696",
@@ -1313,7 +1386,8 @@
         "fixedIn": "5.9.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7x43-mpfg-r9wj"
+    "url": "https://github.com/advisories/GHSA-7x43-mpfg-r9wj",
+    "epss": 0.00486
   },
   {
     "id": "CVE-2026-28695",
@@ -1331,7 +1405,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-94rc-cqvm-m4pw"
+    "url": "https://github.com/advisories/GHSA-94rc-cqvm-m4pw",
+    "epss": 0.00658
   },
   {
     "id": "CVE-2026-27129",
@@ -1349,7 +1424,8 @@
         "fixedIn": "4.16.19"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v2gc-rm6g-wrw9"
+    "url": "https://github.com/advisories/GHSA-v2gc-rm6g-wrw9",
+    "epss": 0.00571
   },
   {
     "id": "CVE-2026-27128",
@@ -1367,7 +1443,8 @@
         "fixedIn": "5.8.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6fx5-5cw5-4897"
+    "url": "https://github.com/advisories/GHSA-6fx5-5cw5-4897",
+    "epss": 0.00193
   },
   {
     "id": "CVE-2026-27127",
@@ -1385,7 +1462,8 @@
         "fixedIn": "4.16.19"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gp2f-7wcm-5fhx"
+    "url": "https://github.com/advisories/GHSA-gp2f-7wcm-5fhx",
+    "epss": 0.0048
   },
   {
     "id": "CVE-2026-27126",
@@ -1403,7 +1481,8 @@
         "fixedIn": "5.8.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3jh3-prx3-w6wc"
+    "url": "https://github.com/advisories/GHSA-3jh3-prx3-w6wc",
+    "epss": 0.00242
   },
   {
     "id": "CVE-2026-25498",
@@ -1421,7 +1500,8 @@
         "fixedIn": "4.16.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7jx7-3846-m7w7"
+    "url": "https://github.com/advisories/GHSA-7jx7-3846-m7w7",
+    "epss": 0.011
   },
   {
     "id": "CVE-2026-25497",
@@ -1439,7 +1519,8 @@
         "fixedIn": "4.17.0-beta.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fxp3-g6gw-4r4v"
+    "url": "https://github.com/advisories/GHSA-fxp3-g6gw-4r4v",
+    "epss": 0.00473
   },
   {
     "id": "CVE-2026-25496",
@@ -1457,7 +1538,8 @@
         "fixedIn": "4.16.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9f5h-mmq6-2x78"
+    "url": "https://github.com/advisories/GHSA-9f5h-mmq6-2x78",
+    "epss": 0.0041
   },
   {
     "id": "CVE-2026-25495",
@@ -1475,7 +1557,8 @@
         "fixedIn": "4.16.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2453-mppf-46cj"
+    "url": "https://github.com/advisories/GHSA-2453-mppf-46cj",
+    "epss": 0.00557
   },
   {
     "id": "CVE-2026-25494",
@@ -1493,7 +1576,8 @@
         "fixedIn": "4.16.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m5r2-8p9x-hp5m"
+    "url": "https://github.com/advisories/GHSA-m5r2-8p9x-hp5m",
+    "epss": 0.00398
   },
   {
     "id": "CVE-2026-25493",
@@ -1511,7 +1595,8 @@
         "fixedIn": "4.16.18"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8jr8-7hr4-vhfx"
+    "url": "https://github.com/advisories/GHSA-8jr8-7hr4-vhfx",
+    "epss": 0.00398
   },
   {
     "id": "CVE-2026-25491",
@@ -1525,7 +1610,8 @@
         "fixedIn": "5.8.22"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7pr4-wx9w-mqwr"
+    "url": "https://github.com/advisories/GHSA-7pr4-wx9w-mqwr",
+    "epss": 0.00353
   },
   {
     "id": "CVE-2026-14794",
@@ -1543,7 +1629,8 @@
         "fixedIn": "5.10.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-rvmm-v933-jgxq"
+    "url": "https://github.com/advisories/GHSA-rvmm-v933-jgxq",
+    "epss": 0.00222
   },
   {
     "id": "CVE-2026-14793",
@@ -1561,7 +1648,8 @@
         "fixedIn": "5.10.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9p7c-v5x3-rfx8"
+    "url": "https://github.com/advisories/GHSA-9p7c-v5x3-rfx8",
+    "epss": 0.00224
   },
   {
     "id": "CVE-2025-68456",
@@ -1579,7 +1667,8 @@
         "fixedIn": "4.16.17"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v64r-7wg9-23pr"
+    "url": "https://github.com/advisories/GHSA-v64r-7wg9-23pr",
+    "epss": 0.006
   },
   {
     "id": "CVE-2025-68455",
@@ -1597,7 +1686,8 @@
         "fixedIn": "4.16.17"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-255j-qw47-wjh5"
+    "url": "https://github.com/advisories/GHSA-255j-qw47-wjh5",
+    "epss": 0.01036
   },
   {
     "id": "CVE-2025-68454",
@@ -1615,7 +1705,8 @@
         "fixedIn": "4.16.17"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-742x-x762-7383"
+    "url": "https://github.com/advisories/GHSA-742x-x762-7383",
+    "epss": 0.01003
   },
   {
     "id": "CVE-2025-68437",
@@ -1633,7 +1724,8 @@
         "fixedIn": "4.16.17"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x27p-wfqw-hfcc"
+    "url": "https://github.com/advisories/GHSA-x27p-wfqw-hfcc",
+    "epss": 0.00508
   },
   {
     "id": "CVE-2025-68436",
@@ -1651,7 +1743,8 @@
         "fixedIn": "4.16.17"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-53vf-c43h-j2x9"
+    "url": "https://github.com/advisories/GHSA-53vf-c43h-j2x9",
+    "epss": 0.00296
   },
   {
     "id": "CVE-2025-57811",
@@ -1669,7 +1762,8 @@
         "fixedIn": "5.8.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-crcq-738g-pqvc"
+    "url": "https://github.com/advisories/GHSA-crcq-738g-pqvc",
+    "epss": 0.01091
   },
   {
     "id": "CVE-2025-54417",
@@ -1687,7 +1781,8 @@
         "fixedIn": "5.8.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2vcf-qxv3-2mgw"
+    "url": "https://github.com/advisories/GHSA-2vcf-qxv3-2mgw",
+    "epss": 0.00584
   },
   {
     "id": "CVE-2025-46731",
@@ -1705,7 +1800,8 @@
         "fixedIn": "5.6.15"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7c58-g782-9j38"
+    "url": "https://github.com/advisories/GHSA-7c58-g782-9j38",
+    "epss": 0.01544
   },
   {
     "id": "CVE-2025-35939",
@@ -1724,7 +1820,8 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-7vrx-9684-xrf2",
-    "kev": true
+    "kev": true,
+    "epss": 0.03504
   },
   {
     "id": "CVE-2025-32432",
@@ -1747,7 +1844,8 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-f3gw-9ww9-jmc3",
-    "kev": true
+    "kev": true,
+    "epss": 0.99792
   },
   {
     "id": "CVE-2025-23209",
@@ -1766,7 +1864,8 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-x684-96hh-833x",
-    "kev": true
+    "kev": true,
+    "epss": 0.22101
   },
   {
     "id": "CVE-2024-56145",
@@ -1789,7 +1888,8 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-2p6p-9rc9-62j9",
-    "kev": true
+    "kev": true,
+    "epss": 0.97286
   },
   {
     "id": "CVE-2024-52293",
@@ -1807,7 +1907,8 @@
         "fixedIn": "5.4.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f3cw-hg6r-chfv"
+    "url": "https://github.com/advisories/GHSA-f3cw-hg6r-chfv",
+    "epss": 0.01347
   },
   {
     "id": "CVE-2024-52292",
@@ -1825,7 +1926,8 @@
         "fixedIn": "4.12.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cw6g-qmjq-6w2w"
+    "url": "https://github.com/advisories/GHSA-cw6g-qmjq-6w2w",
+    "epss": 0.00746
   },
   {
     "id": "CVE-2024-52291",
@@ -1843,7 +1945,8 @@
         "fixedIn": "4.12.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jrh5-vhr9-qh7q"
+    "url": "https://github.com/advisories/GHSA-jrh5-vhr9-qh7q",
+    "epss": 0.01242
   },
   {
     "id": "CVE-2024-45406",
@@ -1857,7 +1960,8 @@
         "fixedIn": "5.1.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-28h4-788g-rh42"
+    "url": "https://github.com/advisories/GHSA-28h4-788g-rh42",
+    "epss": 0.00354
   },
   {
     "id": "CVE-2024-41800",
@@ -1871,7 +1975,8 @@
         "fixedIn": "5.2.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wmx7-pw49-88jx"
+    "url": "https://github.com/advisories/GHSA-wmx7-pw49-88jx",
+    "epss": 0.00459
   },
   {
     "id": "CVE-2024-37843",
@@ -1885,7 +1990,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hq4f-mv3q-8wcv"
+    "url": "https://github.com/advisories/GHSA-hq4f-mv3q-8wcv",
+    "epss": 0.53242
   },
   {
     "id": "CVE-2024-21622",
@@ -1903,7 +2009,8 @@
         "fixedIn": "3.9.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j5g9-j7r4-6qvx"
+    "url": "https://github.com/advisories/GHSA-j5g9-j7r4-6qvx",
+    "epss": 0.00588
   },
   {
     "id": "CVE-2023-41892",
@@ -1917,7 +2024,8 @@
         "fixedIn": "4.4.15"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4w8r-3xrw-v25g"
+    "url": "https://github.com/advisories/GHSA-4w8r-3xrw-v25g",
+    "epss": 0.97361
   },
   {
     "id": "CVE-2023-40035",
@@ -1935,7 +2043,8 @@
         "fixedIn": "3.8.15"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-44wr-rmwq-3phw"
+    "url": "https://github.com/advisories/GHSA-44wr-rmwq-3phw",
+    "epss": 0.02317
   },
   {
     "id": "CVE-2023-36260",
@@ -1949,7 +2058,8 @@
         "fixedIn": "4.6.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6p78-f7h9-6838"
+    "url": "https://github.com/advisories/GHSA-6p78-f7h9-6838",
+    "epss": 0.01073
   },
   {
     "id": "CVE-2023-33495",
@@ -1963,7 +2073,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m3v5-gjj9-rg24"
+    "url": "https://github.com/advisories/GHSA-m3v5-gjj9-rg24",
+    "epss": 0.00497
   },
   {
     "id": "CVE-2023-33197",
@@ -1977,7 +2088,8 @@
         "fixedIn": "4.4.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6qjx-787v-6pxr"
+    "url": "https://github.com/advisories/GHSA-6qjx-787v-6pxr",
+    "epss": 0.00681
   },
   {
     "id": "CVE-2023-33196",
@@ -1991,7 +2103,8 @@
         "fixedIn": "4.4.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cjmm-x9x9-m2w5"
+    "url": "https://github.com/advisories/GHSA-cjmm-x9x9-m2w5",
+    "epss": 0.00653
   },
   {
     "id": "CVE-2023-33195",
@@ -2005,7 +2118,8 @@
         "fixedIn": "4.4.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qpgm-gjgf-8c2x"
+    "url": "https://github.com/advisories/GHSA-qpgm-gjgf-8c2x",
+    "epss": 0.00651
   },
   {
     "id": "CVE-2023-33194",
@@ -2023,7 +2137,8 @@
         "fixedIn": "3.8.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3wxg-w96j-8hq9"
+    "url": "https://github.com/advisories/GHSA-3wxg-w96j-8hq9",
+    "epss": 0.00617
   },
   {
     "id": "CVE-2023-32679",
@@ -2037,7 +2152,8 @@
         "fixedIn": "4.4.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vqxf-r9ph-cc9c"
+    "url": "https://github.com/advisories/GHSA-vqxf-r9ph-cc9c",
+    "epss": 0.01845
   },
   {
     "id": "CVE-2023-31144",
@@ -2055,7 +2171,8 @@
         "fixedIn": "4.4.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j4mx-98hw-6rv6"
+    "url": "https://github.com/advisories/GHSA-j4mx-98hw-6rv6",
+    "epss": 0.00406
   },
   {
     "id": "CVE-2023-30177",
@@ -2069,7 +2186,8 @@
         "fixedIn": "3.7.68"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wv7j-rc2q-9j67"
+    "url": "https://github.com/advisories/GHSA-wv7j-rc2q-9j67",
+    "epss": 0.00395
   },
   {
     "id": "CVE-2023-30130",
@@ -2083,7 +2201,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fjx5-xm7q-whvj"
+    "url": "https://github.com/advisories/GHSA-fjx5-xm7q-whvj",
+    "epss": 0.01416
   },
   {
     "id": "CVE-2023-2817",
@@ -2097,7 +2216,8 @@
         "fixedIn": "4.4.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7x94-jx75-3gh6"
+    "url": "https://github.com/advisories/GHSA-7x94-jx75-3gh6",
+    "epss": 0.00444
   },
   {
     "id": "CVE-2023-23927",
@@ -2115,7 +2235,8 @@
         "fixedIn": "3.7.64"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qcrj-6ffc-v7hq"
+    "url": "https://github.com/advisories/GHSA-qcrj-6ffc-v7hq",
+    "epss": 0.0081
   },
   {
     "id": "CVE-2022-37783",
@@ -2129,7 +2250,8 @@
         "fixedIn": "3.7.33"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h972-v458-m892"
+    "url": "https://github.com/advisories/GHSA-h972-v458-m892",
+    "epss": 0.01316
   },
   {
     "id": "CVE-2022-37251",
@@ -2147,7 +2269,8 @@
         "fixedIn": "4.2.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mw37-wx8p-gp45"
+    "url": "https://github.com/advisories/GHSA-mw37-wx8p-gp45",
+    "epss": 0.00538
   },
   {
     "id": "CVE-2022-37250",
@@ -2161,7 +2284,8 @@
         "fixedIn": "4.2.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8r89-x93x-mjq2"
+    "url": "https://github.com/advisories/GHSA-8r89-x93x-mjq2",
+    "epss": 0.00707
   },
   {
     "id": "CVE-2022-37248",
@@ -2175,7 +2299,8 @@
         "fixedIn": "4.2.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wxvf-839f-jqmh"
+    "url": "https://github.com/advisories/GHSA-wxvf-839f-jqmh",
+    "epss": 0.00709
   },
   {
     "id": "CVE-2022-37247",
@@ -2189,7 +2314,8 @@
         "fixedIn": "4.2.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3cvm-7wrh-qrf9"
+    "url": "https://github.com/advisories/GHSA-3cvm-7wrh-qrf9",
+    "epss": 0.00595
   },
   {
     "id": "CVE-2022-37246",
@@ -2207,7 +2333,8 @@
         "fixedIn": "3.7.51"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f546-v666-559x"
+    "url": "https://github.com/advisories/GHSA-f546-v666-559x",
+    "epss": 0.00547
   },
   {
     "id": "CVE-2022-29933",
@@ -2221,7 +2348,8 @@
         "fixedIn": "3.7.36"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5cjr-78cq-3wrg"
+    "url": "https://github.com/advisories/GHSA-5cjr-78cq-3wrg",
+    "epss": 0.04582
   },
   {
     "id": "CVE-2022-28378",
@@ -2235,7 +2363,8 @@
         "fixedIn": "3.7.29"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7xj5-fwqr-5378"
+    "url": "https://github.com/advisories/GHSA-7xj5-fwqr-5378",
+    "epss": 0.00628
   },
   {
     "id": "CVE-2021-41824",
@@ -2249,7 +2378,8 @@
         "fixedIn": "3.7.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h7vq-5qgw-jwwq"
+    "url": "https://github.com/advisories/GHSA-h7vq-5qgw-jwwq",
+    "epss": 0.01373
   },
   {
     "id": "CVE-2021-32470",
@@ -2263,7 +2393,8 @@
         "fixedIn": "3.6.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h2rj-8wgg-mm43"
+    "url": "https://github.com/advisories/GHSA-h2rj-8wgg-mm43",
+    "epss": 0.00733
   },
   {
     "id": "CVE-2021-27903",
@@ -2277,7 +2408,8 @@
         "fixedIn": "3.6.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x2j7-6hxm-87p3"
+    "url": "https://github.com/advisories/GHSA-x2j7-6hxm-87p3",
+    "epss": 0.02819
   },
   {
     "id": "CVE-2021-27902",
@@ -2291,7 +2423,8 @@
         "fixedIn": "3.6.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3jxh-789f-p7m6"
+    "url": "https://github.com/advisories/GHSA-3jxh-789f-p7m6",
+    "epss": 0.00987
   },
   {
     "id": "CVE-2020-19626",
@@ -2305,7 +2438,8 @@
         "fixedIn": "3.1.33"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-33jj-92px-m4g7"
+    "url": "https://github.com/advisories/GHSA-33jj-92px-m4g7",
+    "epss": 0.00859
   },
   {
     "id": "CVE-2019-17496",
@@ -2319,7 +2453,8 @@
         "fixedIn": "3.3.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f3xr-q258-h7m9"
+    "url": "https://github.com/advisories/GHSA-f3xr-q258-h7m9",
+    "epss": 0.00838
   },
   {
     "id": "CVE-2019-15929",
@@ -2333,7 +2468,8 @@
         "fixedIn": "3.1.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wvr4-w6cw-4px8"
+    "url": "https://github.com/advisories/GHSA-wvr4-w6cw-4px8",
+    "epss": 0.01753
   },
   {
     "id": "CVE-2019-12823",
@@ -2347,7 +2483,8 @@
         "fixedIn": "3.1.31"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-w5q4-q7wp-qww6"
+    "url": "https://github.com/advisories/GHSA-w5q4-q7wp-qww6",
+    "epss": 0.00943
   },
   {
     "id": "CVE-2018-3814",
@@ -2361,7 +2498,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r342-vjc4-wrmj"
+    "url": "https://github.com/advisories/GHSA-r342-vjc4-wrmj",
+    "epss": 0.01878
   },
   {
     "id": "CVE-2018-20465",
@@ -2375,7 +2513,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j7fx-v37j-v3w7"
+    "url": "https://github.com/advisories/GHSA-j7fx-v37j-v3w7",
+    "epss": 0.01527
   },
   {
     "id": "CVE-2018-20418",
@@ -2389,7 +2528,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-72pf-cvwq-vgqg"
+    "url": "https://github.com/advisories/GHSA-72pf-cvwq-vgqg",
+    "epss": 0.03702
   },
   {
     "id": "CVE-2017-9516",
@@ -2403,7 +2543,8 @@
         "fixedIn": "2.6.2982"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6pvw-hh48-jx7p"
+    "url": "https://github.com/advisories/GHSA-6pvw-hh48-jx7p",
+    "epss": 0.02799
   },
   {
     "id": "CVE-2017-8385",
@@ -2417,7 +2558,8 @@
         "fixedIn": "2.6.2976"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j27g-r58q-624w"
+    "url": "https://github.com/advisories/GHSA-j27g-r58q-624w",
+    "epss": 0.00964
   },
   {
     "id": "CVE-2017-8384",
@@ -2431,7 +2573,8 @@
         "fixedIn": "2.6.2976"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9mcw-mwxv-grwj"
+    "url": "https://github.com/advisories/GHSA-9mcw-mwxv-grwj",
+    "epss": 0.00838
   },
   {
     "id": "CVE-2017-8383",
@@ -2445,7 +2588,8 @@
         "fixedIn": "2.6.2976"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7qq6-fgpw-xw45"
+    "url": "https://github.com/advisories/GHSA-7qq6-fgpw-xw45",
+    "epss": 0.01153
   },
   {
     "id": "CVE-2017-8052",
@@ -2459,7 +2603,8 @@
         "fixedIn": "2.6.2974"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xv5f-2997-qhrq"
+    "url": "https://github.com/advisories/GHSA-xv5f-2997-qhrq",
+    "epss": 0.00835
   },
   {
     "id": "GHSA-78vr-q6cf-c7p6",
@@ -2495,7 +2640,8 @@
         "fixedIn": "4.11.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h5gm-x9wr-vhcm"
+    "url": "https://github.com/advisories/GHSA-h5gm-x9wr-vhcm",
+    "epss": 0.00295
   },
   {
     "id": "CVE-2026-32272",
@@ -2509,7 +2655,8 @@
         "fixedIn": "5.6.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r54v-qq87-px5r"
+    "url": "https://github.com/advisories/GHSA-r54v-qq87-px5r",
+    "epss": 0.00323
   },
   {
     "id": "CVE-2026-32271",
@@ -2527,7 +2674,8 @@
         "fixedIn": "5.5.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-875v-7m49-8x88"
+    "url": "https://github.com/advisories/GHSA-875v-7m49-8x88",
+    "epss": 0.00536
   },
   {
     "id": "CVE-2026-32270",
@@ -2545,7 +2693,8 @@
         "fixedIn": "4.11.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3vxg-x5f8-f5qf"
+    "url": "https://github.com/advisories/GHSA-3vxg-x5f8-f5qf",
+    "epss": 0.00342
   },
   {
     "id": "CVE-2026-31867",
@@ -2563,7 +2712,8 @@
         "fixedIn": "4.11.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vff3-pqq8-4cpq"
+    "url": "https://github.com/advisories/GHSA-vff3-pqq8-4cpq",
+    "epss": 0.00302
   },
   {
     "id": "CVE-2026-29177",
@@ -2581,7 +2731,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mj32-r678-7mvp"
+    "url": "https://github.com/advisories/GHSA-mj32-r678-7mvp",
+    "epss": 0.0024
   },
   {
     "id": "CVE-2026-29176",
@@ -2595,7 +2746,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wj89-2385-gpx3"
+    "url": "https://github.com/advisories/GHSA-wj89-2385-gpx3",
+    "epss": 0.00228
   },
   {
     "id": "CVE-2026-29175",
@@ -2609,7 +2761,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cfpv-rmpf-f624"
+    "url": "https://github.com/advisories/GHSA-cfpv-rmpf-f624",
+    "epss": 0.00232
   },
   {
     "id": "CVE-2026-29174",
@@ -2623,7 +2776,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-pmgj-gmm4-jh6j"
+    "url": "https://github.com/advisories/GHSA-pmgj-gmm4-jh6j",
+    "epss": 0.00484
   },
   {
     "id": "CVE-2026-29173",
@@ -2641,7 +2795,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mqxf-2998-c6cp"
+    "url": "https://github.com/advisories/GHSA-mqxf-2998-c6cp",
+    "epss": 0.00362
   },
   {
     "id": "CVE-2026-29172",
@@ -2659,7 +2814,8 @@
         "fixedIn": "5.5.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j3x5-mghf-xvfw"
+    "url": "https://github.com/advisories/GHSA-j3x5-mghf-xvfw",
+    "epss": 0.00467
   },
   {
     "id": "CVE-2026-25522",
@@ -2677,7 +2833,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h9r9-2pxg-cx9m"
+    "url": "https://github.com/advisories/GHSA-h9r9-2pxg-cx9m",
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-25490",
@@ -2695,7 +2852,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wq2m-r96q-crrf"
+    "url": "https://github.com/advisories/GHSA-wq2m-r96q-crrf",
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-25489",
@@ -2713,7 +2871,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v585-mf6r-rqrc"
+    "url": "https://github.com/advisories/GHSA-v585-mf6r-rqrc",
+    "epss": 0.00322
   },
   {
     "id": "CVE-2026-25488",
@@ -2731,7 +2890,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-p6w8-q63m-72c8"
+    "url": "https://github.com/advisories/GHSA-p6w8-q63m-72c8",
+    "epss": 0.00298
   },
   {
     "id": "CVE-2026-25487",
@@ -2749,7 +2909,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wqc5-485v-3hqh"
+    "url": "https://github.com/advisories/GHSA-wqc5-485v-3hqh",
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-25486",
@@ -2763,7 +2924,8 @@
         "fixedIn": "5.5.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g92v-wpv7-6w22"
+    "url": "https://github.com/advisories/GHSA-g92v-wpv7-6w22",
+    "epss": 0.00288
   },
   {
     "id": "CVE-2026-25484",
@@ -2781,7 +2943,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2h2m-v2mg-656c"
+    "url": "https://github.com/advisories/GHSA-2h2m-v2mg-656c",
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-25483",
@@ -2799,7 +2962,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8478-rmjg-mjj5"
+    "url": "https://github.com/advisories/GHSA-8478-rmjg-mjj5",
+    "epss": 0.00342
   },
   {
     "id": "CVE-2026-25482",
@@ -2817,7 +2981,8 @@
         "fixedIn": "4.10.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-frj9-9rwc-pw9j"
+    "url": "https://github.com/advisories/GHSA-frj9-9rwc-pw9j",
+    "epss": 0.00345
   },
   {
     "id": "CVE-2026-32266",
@@ -2831,7 +2996,8 @@
         "fixedIn": "2.2.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-67cr-jmh8-4jpq"
+    "url": "https://github.com/advisories/GHSA-67cr-jmh8-4jpq",
+    "epss": 0.00381
   },
   {
     "id": "CVE-2026-32261",
@@ -2845,7 +3011,8 @@
         "fixedIn": "3.2.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8wg7-wm29-2rvg"
+    "url": "https://github.com/advisories/GHSA-8wg7-wm29-2rvg",
+    "epss": 0.00424
   },
   {
     "id": "CVE-2026-107381",
@@ -2859,7 +3026,8 @@
         "fixedIn": "1.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m9xh-6747-9r6f"
+    "url": "https://github.com/advisories/GHSA-m9xh-6747-9r6f",
+    "epss": 0.00468
   },
   {
     "id": "CVE-2026-107380",
@@ -2873,7 +3041,8 @@
         "fixedIn": "1.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9rjx-3jch-6vjf"
+    "url": "https://github.com/advisories/GHSA-9rjx-3jch-6vjf",
+    "epss": 0.00254
   },
   {
     "id": "CVE-2026-107379",
@@ -2887,7 +3056,8 @@
         "fixedIn": "1.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v383-3rw5-q8rf"
+    "url": "https://github.com/advisories/GHSA-v383-3rw5-q8rf",
+    "epss": 0.00525
   },
   {
     "id": "CVE-2025-55166",
@@ -2901,7 +3071,8 @@
         "fixedIn": "0.22.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-22wq-q86m-83fh"
+    "url": "https://github.com/advisories/GHSA-22wq-q86m-83fh",
+    "epss": 0.0059
   },
   {
     "id": "CVE-2022-23638",
@@ -2915,7 +3086,8 @@
         "fixedIn": "0.15.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fqx8-v33p-4qcc"
+    "url": "https://github.com/advisories/GHSA-fqx8-v33p-4qcc",
+    "epss": 0.0073
   },
   {
     "id": "CVE-2019-18857",
@@ -2929,7 +3101,8 @@
         "fixedIn": "0.12.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gf8j-v8x5-h9qp"
+    "url": "https://github.com/advisories/GHSA-gf8j-v8x5-h9qp",
+    "epss": 0.01036
   },
   {
     "id": "CVE-2019-10772",
@@ -2943,7 +3116,8 @@
         "fixedIn": "0.13.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8rc5-hx3v-2jg7"
+    "url": "https://github.com/advisories/GHSA-8rc5-hx3v-2jg7",
+    "epss": 0.00741
   },
   {
     "id": "CVE-2021-32752",
@@ -2957,7 +3131,8 @@
         "fixedIn": "3.0.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-fp63-499m-hq6m"
+    "url": "https://github.com/advisories/GHSA-fp63-499m-hq6m",
+    "epss": 0.01079
   },
   {
     "id": "GHSA-h533-5v22-8vcp",
@@ -2985,7 +3160,8 @@
         "fixedIn": "7.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2x45-7fc3-mxwq"
+    "url": "https://github.com/advisories/GHSA-2x45-7fc3-mxwq",
+    "epss": 0.00148
   },
   {
     "id": "CVE-2021-46743",
@@ -2999,7 +3175,8 @@
         "fixedIn": "6.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8xf4-w7qw-pjjw"
+    "url": "https://github.com/advisories/GHSA-8xf4-w7qw-pjjw",
+    "epss": 0.00916
   },
   {
     "id": "CVE-2026-69246",
@@ -3017,7 +3194,8 @@
         "fixedIn": "8.0.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v5mv-p594-2x33"
+    "url": "https://github.com/advisories/GHSA-v5mv-p594-2x33",
+    "epss": 0.00213
   },
   {
     "id": "CVE-2026-69245",
@@ -3035,7 +3213,8 @@
         "fixedIn": "8.0.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f7vp-7xgx-4w4r"
+    "url": "https://github.com/advisories/GHSA-f7vp-7xgx-4w4r",
+    "epss": 0.00137
   },
   {
     "id": "CVE-2026-67355",
@@ -3049,7 +3228,8 @@
         "fixedIn": "7.15.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wm3w-8rrp-j577"
+    "url": "https://github.com/advisories/GHSA-wm3w-8rrp-j577",
+    "epss": 0.00229
   },
   {
     "id": "CVE-2026-67354",
@@ -3063,7 +3243,8 @@
         "fixedIn": "7.15.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h95v-h523-3mw8"
+    "url": "https://github.com/advisories/GHSA-h95v-h523-3mw8",
+    "epss": 0.00252
   },
   {
     "id": "CVE-2026-67353",
@@ -3077,7 +3258,8 @@
         "fixedIn": "7.15.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f283-ghqc-fg79"
+    "url": "https://github.com/advisories/GHSA-f283-ghqc-fg79",
+    "epss": 0.00247
   },
   {
     "id": "CVE-2026-67339",
@@ -3091,7 +3273,8 @@
         "fixedIn": "7.14.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-94pj-82f3-465w"
+    "url": "https://github.com/advisories/GHSA-94pj-82f3-465w",
+    "epss": 0.00233
   },
   {
     "id": "CVE-2026-59883",
@@ -3105,7 +3288,8 @@
         "fixedIn": "7.12.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g446-98w2-8p5w"
+    "url": "https://github.com/advisories/GHSA-g446-98w2-8p5w",
+    "epss": 0.00144
   },
   {
     "id": "CVE-2026-55767",
@@ -3119,7 +3303,8 @@
         "fixedIn": "7.12.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cwxw-98qj-8qjx"
+    "url": "https://github.com/advisories/GHSA-cwxw-98qj-8qjx",
+    "epss": 0.00143
   },
   {
     "id": "CVE-2026-55568",
@@ -3133,7 +3318,8 @@
         "fixedIn": "7.12.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wpwq-4j6v-78m3"
+    "url": "https://github.com/advisories/GHSA-wpwq-4j6v-78m3",
+    "epss": 0.00106
   },
   {
     "id": "CVE-2022-31091",
@@ -3151,7 +3337,8 @@
         "fixedIn": "7.4.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q559-8m2m-g699"
+    "url": "https://github.com/advisories/GHSA-q559-8m2m-g699",
+    "epss": 0.0159
   },
   {
     "id": "CVE-2022-31090",
@@ -3169,7 +3356,8 @@
         "fixedIn": "7.4.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-25mq-v84q-4j7r"
+    "url": "https://github.com/advisories/GHSA-25mq-v84q-4j7r",
+    "epss": 0.01916
   },
   {
     "id": "CVE-2022-31043",
@@ -3187,7 +3375,8 @@
         "fixedIn": "6.5.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-w248-ffj2-4v5q"
+    "url": "https://github.com/advisories/GHSA-w248-ffj2-4v5q",
+    "epss": 0.01992
   },
   {
     "id": "CVE-2022-31042",
@@ -3205,7 +3394,8 @@
         "fixedIn": "6.5.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f2wf-25xc-69c9"
+    "url": "https://github.com/advisories/GHSA-f2wf-25xc-69c9",
+    "epss": 0.01992
   },
   {
     "id": "CVE-2022-29248",
@@ -3223,7 +3413,8 @@
         "fixedIn": "7.4.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cwmx-hcrq-mhc3"
+    "url": "https://github.com/advisories/GHSA-cwmx-hcrq-mhc3",
+    "epss": 0.01351
   },
   {
     "id": "CVE-2016-5385",
@@ -3245,7 +3436,8 @@
         "fixedIn": "5.3.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m6ch-gg5f-wxx3"
+    "url": "https://github.com/advisories/GHSA-m6ch-gg5f-wxx3",
+    "epss": 0.50427
   },
   {
     "id": "CVE-2026-59882",
@@ -3259,7 +3451,8 @@
         "fixedIn": "2.12.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c2w2-prh8-qm98"
+    "url": "https://github.com/advisories/GHSA-c2w2-prh8-qm98",
+    "epss": 0.00186
   },
   {
     "id": "CVE-2026-55766",
@@ -3273,7 +3466,8 @@
         "fixedIn": "2.12.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vm85-hxw5-5432"
+    "url": "https://github.com/advisories/GHSA-vm85-hxw5-5432",
+    "epss": 0.00158
   },
   {
     "id": "CVE-2026-49214",
@@ -3287,7 +3481,8 @@
         "fixedIn": "2.10.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hq7v-mx3g-29hw"
+    "url": "https://github.com/advisories/GHSA-hq7v-mx3g-29hw",
+    "epss": 0.0019
   },
   {
     "id": "CVE-2026-48998",
@@ -3301,7 +3496,8 @@
         "fixedIn": "2.10.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-34xg-wgjx-8xph"
+    "url": "https://github.com/advisories/GHSA-34xg-wgjx-8xph",
+    "epss": 0.00198
   },
   {
     "id": "CVE-2023-29197",
@@ -3319,7 +3515,8 @@
         "fixedIn": "2.4.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wxmh-65f7-jcvw"
+    "url": "https://github.com/advisories/GHSA-wxmh-65f7-jcvw",
+    "epss": 0.01216
   },
   {
     "id": "CVE-2022-24775",
@@ -3337,7 +3534,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q7rv-6hp3-vh96"
+    "url": "https://github.com/advisories/GHSA-q7rv-6hp3-vh96",
+    "epss": 0.0248
   },
   {
     "id": "CVE-2026-102601",
@@ -3351,7 +3549,8 @@
         "fixedIn": "3.35.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cxf4-7mrp-vvpr"
+    "url": "https://github.com/advisories/GHSA-cxf4-7mrp-vvpr",
+    "epss": 0.00278
   },
   {
     "id": "CVE-2021-32708",
@@ -3369,7 +3568,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9f46-5r25-5wfm"
+    "url": "https://github.com/advisories/GHSA-9f46-5r25-5wfm",
+    "epss": 0.03486
   },
   {
     "id": "CVE-2026-31317",
@@ -3383,7 +3583,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8wmw-prw8-2ggm"
+    "url": "https://github.com/advisories/GHSA-8wmw-prw8-2ggm",
+    "epss": 0.0061
   },
   {
     "id": "CVE-2019-10774",
@@ -3397,7 +3598,8 @@
         "fixedIn": "1.6.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c7fv-wv9f-cgjw"
+    "url": "https://github.com/advisories/GHSA-c7fv-wv9f-cgjw",
+    "epss": 0.04588
   },
   {
     "id": "GHSA-f57v-q966-7fh6",
@@ -3425,7 +3627,8 @@
         "fixedIn": "3.4.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m3xv-x3ph-mq22"
+    "url": "https://github.com/advisories/GHSA-m3xv-x3ph-mq22",
+    "epss": 0.01395
   },
   {
     "id": "CVE-2021-41750",
@@ -3439,7 +3642,8 @@
         "fixedIn": "3.4.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6hjc-m38h-7jhh"
+    "url": "https://github.com/advisories/GHSA-6hjc-m38h-7jhh",
+    "epss": 0.01126
   },
   {
     "id": "CVE-2021-41749",
@@ -3453,7 +3657,8 @@
         "fixedIn": "3.4.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-g7xr-v82w-qggq"
+    "url": "https://github.com/advisories/GHSA-g7xr-v82w-qggq",
+    "epss": 0.16787
   },
   {
     "id": "CVE-2020-9757",
@@ -3467,7 +3672,8 @@
         "fixedIn": "3.3.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6q4j-8pjm-5mgc"
+    "url": "https://github.com/advisories/GHSA-6q4j-8pjm-5mgc",
+    "epss": 0.72821
   },
   {
     "id": "CVE-2020-12790",
@@ -3481,7 +3687,8 @@
         "fixedIn": "3.2.49"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-23q7-59jj-2pj4"
+    "url": "https://github.com/advisories/GHSA-23q7-59jj-2pj4",
+    "epss": 0.02189
   },
   {
     "id": "CVE-2018-14716",
@@ -3495,7 +3702,8 @@
         "fixedIn": "3.1.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6j9m-rp7m-3gfg"
+    "url": "https://github.com/advisories/GHSA-6j9m-rp7m-3gfg",
+    "epss": 0.31668
   },
   {
     "id": "CVE-2026-59933",
@@ -3525,7 +3733,8 @@
         "fixedIn": "1.30.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xh5m-36r6-47m3"
+    "url": "https://github.com/advisories/GHSA-xh5m-36r6-47m3",
+    "epss": 0.00461
   },
   {
     "id": "CVE-2026-59932",
@@ -3555,7 +3764,8 @@
         "fixedIn": "1.30.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2mrg-gjxq-2gvr"
+    "url": "https://github.com/advisories/GHSA-2mrg-gjxq-2gvr",
+    "epss": 0.00461
   },
   {
     "id": "CVE-2026-59931",
@@ -3585,7 +3795,8 @@
         "fixedIn": "1.30.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6hq5-7373-42rg"
+    "url": "https://github.com/advisories/GHSA-6hq5-7373-42rg",
+    "epss": 0.00587
   },
   {
     "id": "CVE-2026-45034",
@@ -3599,7 +3810,8 @@
         "fixedIn": "1.30.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-87m4-826x-3crx"
+    "url": "https://github.com/advisories/GHSA-87m4-826x-3crx",
+    "epss": 0.00351
   },
   {
     "id": "CVE-2026-40902",
@@ -3629,7 +3841,8 @@
         "fixedIn": "1.30.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7c6m-4442-2x6m"
+    "url": "https://github.com/advisories/GHSA-7c6m-4442-2x6m",
+    "epss": 0.0041
   },
   {
     "id": "CVE-2026-40863",
@@ -3659,7 +3872,8 @@
         "fixedIn": "1.30.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-84wq-86v6-x5j6"
+    "url": "https://github.com/advisories/GHSA-84wq-86v6-x5j6",
+    "epss": 0.0041
   },
   {
     "id": "CVE-2026-40296",
@@ -3689,7 +3903,8 @@
         "fixedIn": "1.30.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hrmw-qprp-wgmc"
+    "url": "https://github.com/advisories/GHSA-hrmw-qprp-wgmc",
+    "epss": 0.00229
   },
   {
     "id": "CVE-2026-35453",
@@ -3719,7 +3934,8 @@
         "fixedIn": "1.30.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6wpp-88cp-7q68"
+    "url": "https://github.com/advisories/GHSA-6wpp-88cp-7q68",
+    "epss": 0.00206
   },
   {
     "id": "CVE-2026-34084",
@@ -3749,7 +3965,8 @@
         "fixedIn": "1.30.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q4q6-r8wh-5cgh"
+    "url": "https://github.com/advisories/GHSA-q4q6-r8wh-5cgh",
+    "epss": 0.00739
   },
   {
     "id": "CVE-2026-108360",
@@ -3779,7 +3996,8 @@
         "fixedIn": "1.30.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2phh-27fw-q4gc"
+    "url": "https://github.com/advisories/GHSA-2phh-27fw-q4gc",
+    "epss": 0.00339
   },
   {
     "id": "CVE-2026-108359",
@@ -3809,7 +4027,8 @@
         "fixedIn": "1.30.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j2w7-387v-m2rq"
+    "url": "https://github.com/advisories/GHSA-j2w7-387v-m2rq",
+    "epss": 0.0066
   },
   {
     "id": "CVE-2026-108358",
@@ -3839,7 +4058,8 @@
         "fixedIn": "1.30.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3x94-m842-937c"
+    "url": "https://github.com/advisories/GHSA-3x94-m842-937c",
+    "epss": 0.00625
   },
   {
     "id": "CVE-2026-108357",
@@ -3857,7 +4077,8 @@
         "fixedIn": "3.10.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-rxj4-h86g-25gc"
+    "url": "https://github.com/advisories/GHSA-rxj4-h86g-25gc",
+    "epss": 0.00463
   },
   {
     "id": "CVE-2025-54370",
@@ -3887,7 +4108,8 @@
         "fixedIn": "5.0.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-rx7m-68vc-ppxh"
+    "url": "https://github.com/advisories/GHSA-rx7m-68vc-ppxh",
+    "epss": 0.00823
   },
   {
     "id": "CVE-2025-23210",
@@ -3913,7 +4135,8 @@
         "fixedIn": "2.1.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r57h-547h-w24f"
+    "url": "https://github.com/advisories/GHSA-r57h-547h-w24f",
+    "epss": 0.00433
   },
   {
     "id": "CVE-2025-22131",
@@ -3939,7 +4162,8 @@
         "fixedIn": "2.3.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-79xx-vf93-p7cx"
+    "url": "https://github.com/advisories/GHSA-79xx-vf93-p7cx",
+    "epss": 0.00396
   },
   {
     "id": "CVE-2024-56412",
@@ -3965,7 +4189,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q9jv-mm3r-j47r"
+    "url": "https://github.com/advisories/GHSA-q9jv-mm3r-j47r",
+    "epss": 0.00414
   },
   {
     "id": "CVE-2024-56411",
@@ -3991,7 +4216,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hwcp-2h35-p66w"
+    "url": "https://github.com/advisories/GHSA-hwcp-2h35-p66w",
+    "epss": 0.00391
   },
   {
     "id": "CVE-2024-56410",
@@ -4017,7 +4243,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wv23-996v-q229"
+    "url": "https://github.com/advisories/GHSA-wv23-996v-q229",
+    "epss": 0.00357
   },
   {
     "id": "CVE-2024-56409",
@@ -4043,7 +4270,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-j2xg-cjcx-4677"
+    "url": "https://github.com/advisories/GHSA-j2xg-cjcx-4677",
+    "epss": 0.00361
   },
   {
     "id": "CVE-2024-56408",
@@ -4069,7 +4297,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x88g-h956-m5xg"
+    "url": "https://github.com/advisories/GHSA-x88g-h956-m5xg",
+    "epss": 0.00438
   },
   {
     "id": "CVE-2024-56366",
@@ -4095,7 +4324,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c6fv-7vh8-2rhr"
+    "url": "https://github.com/advisories/GHSA-c6fv-7vh8-2rhr",
+    "epss": 0.00361
   },
   {
     "id": "CVE-2024-56365",
@@ -4121,7 +4351,8 @@
         "fixedIn": "2.3.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jmpx-686v-c3wx"
+    "url": "https://github.com/advisories/GHSA-jmpx-686v-c3wx",
+    "epss": 0.00352
   },
   {
     "id": "CVE-2024-48917",
@@ -4147,7 +4378,8 @@
         "fixedIn": "3.4.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7cc9-j4mv-vcjp"
+    "url": "https://github.com/advisories/GHSA-7cc9-j4mv-vcjp",
+    "epss": 0.00728
   },
   {
     "id": "CVE-2024-47873",
@@ -4173,7 +4405,8 @@
         "fixedIn": "3.4.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jw4x-v69f-hh5w"
+    "url": "https://github.com/advisories/GHSA-jw4x-v69f-hh5w",
+    "epss": 0.00766
   },
   {
     "id": "CVE-2024-45293",
@@ -4195,7 +4428,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6hwr-6v2f-3m88"
+    "url": "https://github.com/advisories/GHSA-6hwr-6v2f-3m88",
+    "epss": 0.02776
   },
   {
     "id": "CVE-2024-45292",
@@ -4217,7 +4451,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r8w8-74ww-j4wh"
+    "url": "https://github.com/advisories/GHSA-r8w8-74ww-j4wh",
+    "epss": 0.00344
   },
   {
     "id": "CVE-2024-45291",
@@ -4239,7 +4474,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-w9xv-qf98-ccq4"
+    "url": "https://github.com/advisories/GHSA-w9xv-qf98-ccq4",
+    "epss": 0.00857
   },
   {
     "id": "CVE-2024-45290",
@@ -4261,7 +4497,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5gpr-w2p5-6m37"
+    "url": "https://github.com/advisories/GHSA-5gpr-w2p5-6m37",
+    "epss": 0.0062
   },
   {
     "id": "CVE-2024-45060",
@@ -4283,7 +4520,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v66g-p9x6-v98p"
+    "url": "https://github.com/advisories/GHSA-v66g-p9x6-v98p",
+    "epss": 0.00507
   },
   {
     "id": "CVE-2024-45048",
@@ -4305,7 +4543,8 @@
         "fixedIn": "2.1.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-ghg6-32f9-2jp7"
+    "url": "https://github.com/advisories/GHSA-ghg6-32f9-2jp7",
+    "epss": 0.00605
   },
   {
     "id": "CVE-2024-45046",
@@ -4323,7 +4562,8 @@
         "fixedIn": "1.29.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wgmf-q9vr-vww6"
+    "url": "https://github.com/advisories/GHSA-wgmf-q9vr-vww6",
+    "epss": 0.00418
   },
   {
     "id": "CVE-2020-7776",
@@ -4337,7 +4577,8 @@
         "fixedIn": "1.16.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4mqv-gcr3-pff9"
+    "url": "https://github.com/advisories/GHSA-4mqv-gcr3-pff9",
+    "epss": 0.01317
   },
   {
     "id": "CVE-2019-12331",
@@ -4351,7 +4592,8 @@
         "fixedIn": "1.8.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vvwv-h69m-wg6f"
+    "url": "https://github.com/advisories/GHSA-vvwv-h69m-wg6f",
+    "epss": 0.0135
   },
   {
     "id": "CVE-2018-19277",
@@ -4365,7 +4607,8 @@
         "fixedIn": "1.5.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xcrg-29h7-h4cj"
+    "url": "https://github.com/advisories/GHSA-xcrg-29h7-h4cj",
+    "epss": 0.07791
   },
   {
     "id": "CVE-2026-84308",
@@ -4383,7 +4626,8 @@
         "fixedIn": "4.0.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q97c-8qh3-fpc6"
+    "url": "https://github.com/advisories/GHSA-q97c-8qh3-fpc6",
+    "epss": 0.00319
   },
   {
     "id": "CVE-2026-55599",
@@ -4405,7 +4649,8 @@
         "fixedIn": "3.0.54"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m557-wrgg-6rp4"
+    "url": "https://github.com/advisories/GHSA-m557-wrgg-6rp4",
+    "epss": 0.00156
   },
   {
     "id": "CVE-2026-44167",
@@ -4427,7 +4672,8 @@
         "fixedIn": "1.0.29"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3qpq-r242-jqj7"
+    "url": "https://github.com/advisories/GHSA-3qpq-r242-jqj7",
+    "epss": 0.00208
   },
   {
     "id": "CVE-2026-40194",
@@ -4449,7 +4695,8 @@
         "fixedIn": "1.0.28"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r854-jrxh-36qx"
+    "url": "https://github.com/advisories/GHSA-r854-jrxh-36qx",
+    "epss": 0.00402
   },
   {
     "id": "CVE-2026-32935",
@@ -4471,7 +4718,8 @@
         "fixedIn": "1.0.27"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-94g3-g5v7-q4jg"
+    "url": "https://github.com/advisories/GHSA-94g3-g5v7-q4jg",
+    "epss": 0.00419
   },
   {
     "id": "CVE-2024-27355",
@@ -4493,7 +4741,8 @@
         "fixedIn": "1.0.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-f2qx-66wf-wvvx"
+    "url": "https://github.com/advisories/GHSA-f2qx-66wf-wvvx",
+    "epss": 0.00569
   },
   {
     "id": "CVE-2024-27354",
@@ -4515,7 +4764,8 @@
         "fixedIn": "3.0.36"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2528-jw5q-ww88"
+    "url": "https://github.com/advisories/GHSA-2528-jw5q-ww88",
+    "epss": 0.00601
   },
   {
     "id": "CVE-2023-52892",
@@ -4537,7 +4787,8 @@
         "fixedIn": "3.0.33"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-ff7q-6vwh-v9m4"
+    "url": "https://github.com/advisories/GHSA-ff7q-6vwh-v9m4",
+    "epss": 0.00376
   },
   {
     "id": "CVE-2023-49316",
@@ -4551,7 +4802,8 @@
         "fixedIn": "3.0.34"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2f25-pfq3-c7h8"
+    "url": "https://github.com/advisories/GHSA-2f25-pfq3-c7h8",
+    "epss": 0.00956
   },
   {
     "id": "CVE-2023-27560",
@@ -4565,7 +4817,8 @@
         "fixedIn": "3.0.19"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-hm7p-r324-hhf3"
+    "url": "https://github.com/advisories/GHSA-hm7p-r324-hhf3",
+    "epss": 0.00831
   },
   {
     "id": "CVE-2021-30130",
@@ -4583,7 +4836,8 @@
         "fixedIn": "2.0.31"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vf4w-fg7r-5v94"
+    "url": "https://github.com/advisories/GHSA-vf4w-fg7r-5v94",
+    "epss": 0.01055
   },
   {
     "id": "CVE-2026-27131",
@@ -4601,7 +4855,8 @@
         "fixedIn": "3.7.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m59h-42jf-cphr"
+    "url": "https://github.com/advisories/GHSA-m59h-42jf-cphr",
+    "epss": 0.00301
   },
   {
     "id": "GHSA-rwr8-xrpw-9qf5",
@@ -4661,7 +4916,8 @@
         "fixedIn": "5.10.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-gxrg-x694-283w"
+    "url": "https://github.com/advisories/GHSA-gxrg-x694-283w",
+    "epss": 0.0043
   },
   {
     "id": "CVE-2026-26188",
@@ -4675,7 +4931,8 @@
         "fixedIn": "5.14.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jp3q-wwp3-pwv9"
+    "url": "https://github.com/advisories/GHSA-jp3q-wwp3-pwv9",
+    "epss": 0.00308
   },
   {
     "id": "CVE-2025-52122",
@@ -4689,7 +4946,8 @@
         "fixedIn": "5.10.16"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9hp3-f5g8-rccg"
+    "url": "https://github.com/advisories/GHSA-9hp3-f5g8-rccg",
+    "epss": 0.00695
   },
   {
     "id": "CVE-2023-36259",
@@ -4703,7 +4961,8 @@
         "fixedIn": "3.0.2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v89q-c273-3p42"
+    "url": "https://github.com/advisories/GHSA-v89q-c273-3p42",
+    "epss": 0.0038
   },
   {
     "id": "GHSA-vfm6-r2gc-pwww",
@@ -4743,7 +5002,8 @@
         "fixedIn": "8.0.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-38cx-cq6f-5755"
+    "url": "https://github.com/advisories/GHSA-38cx-cq6f-5755",
+    "epss": 0.0057
   },
   {
     "id": "CVE-2026-108082",
@@ -4769,7 +5029,8 @@
         "fixedIn": "5.4.54"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r925-mgvr-h9cc"
+    "url": "https://github.com/advisories/GHSA-r925-mgvr-h9cc",
+    "epss": 0.0048
   },
   {
     "id": "CVE-2025-64500",
@@ -4791,7 +5052,8 @@
         "fixedIn": "7.3.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3rg7-wf37-54rm"
+    "url": "https://github.com/advisories/GHSA-3rg7-wf37-54rm",
+    "epss": 0.03373
   },
   {
     "id": "CVE-2024-50345",
@@ -4813,7 +5075,8 @@
         "fixedIn": "7.1.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mrqx-rp3w-jpjp"
+    "url": "https://github.com/advisories/GHSA-mrqx-rp3w-jpjp",
+    "epss": 0.00587
   },
   {
     "id": "CVE-2020-5255",
@@ -4831,7 +5094,8 @@
         "fixedIn": "5.0.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mcx4-f5f5-4859"
+    "url": "https://github.com/advisories/GHSA-mcx4-f5f5-4859",
+    "epss": 0.01297
   },
   {
     "id": "CVE-2019-18888",
@@ -4857,7 +5121,8 @@
         "fixedIn": "4.3.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xhh6-956q-4q69"
+    "url": "https://github.com/advisories/GHSA-xhh6-956q-4q69",
+    "epss": 0.02248
   },
   {
     "id": "CVE-2019-10913",
@@ -4887,7 +5152,8 @@
         "fixedIn": "4.2.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x92h-wmg2-6hp7"
+    "url": "https://github.com/advisories/GHSA-x92h-wmg2-6hp7",
+    "epss": 0.01871
   },
   {
     "id": "CVE-2018-14773",
@@ -4921,7 +5187,8 @@
         "fixedIn": "4.1.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8wgj-6wx8-h5hq"
+    "url": "https://github.com/advisories/GHSA-8wgj-6wx8-h5hq",
+    "epss": 0.55631
   },
   {
     "id": "CVE-2018-11386",
@@ -4951,7 +5218,8 @@
         "fixedIn": "4.0.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r2rq-3h56-fqm4"
+    "url": "https://github.com/advisories/GHSA-r2rq-3h56-fqm4",
+    "epss": 0.01552
   },
   {
     "id": "CVE-2015-2309",
@@ -4973,7 +5241,8 @@
         "fixedIn": "2.6.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-p684-f7fh-jv2j"
+    "url": "https://github.com/advisories/GHSA-p684-f7fh-jv2j",
+    "epss": 0.00785
   },
   {
     "id": "CVE-2014-6061",
@@ -4995,7 +5264,8 @@
         "fixedIn": "2.5.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h7v2-2qwg-h829"
+    "url": "https://github.com/advisories/GHSA-h7v2-2qwg-h829",
+    "epss": 0.00956
   },
   {
     "id": "CVE-2014-5244",
@@ -5017,7 +5287,8 @@
         "fixedIn": "2.5.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v77v-x634-9m56"
+    "url": "https://github.com/advisories/GHSA-v77v-x634-9m56",
+    "epss": 0.01663
   },
   {
     "id": "CVE-2013-4752",
@@ -5043,7 +5314,8 @@
         "fixedIn": "2.3.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-22pv-7v9j-hqxp"
+    "url": "https://github.com/advisories/GHSA-22pv-7v9j-hqxp",
+    "epss": 0.02313
   },
   {
     "id": "CVE-2012-6431",
@@ -5057,7 +5329,8 @@
         "fixedIn": "2.0.19"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-83c3-qx27-2rwr"
+    "url": "https://github.com/advisories/GHSA-83c3-qx27-2rwr",
+    "epss": 0.01876
   },
   {
     "id": "CVE-2026-45075",
@@ -5075,7 +5348,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6439-2f28-8p8q"
+    "url": "https://github.com/advisories/GHSA-6439-2f28-8p8q",
+    "epss": 0.00416
   },
   {
     "id": "CVE-2026-123339",
@@ -5101,7 +5375,8 @@
         "fixedIn": "8.1.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
+    "url": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9",
+    "epss": 0.00233
   },
   {
     "id": "CVE-2022-24894",
@@ -5131,7 +5406,8 @@
         "fixedIn": "6.2.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h7vf-5wrv-9fhv"
+    "url": "https://github.com/advisories/GHSA-h7vf-5wrv-9fhv",
+    "epss": 0.0426
   },
   {
     "id": "CVE-2021-41267",
@@ -5145,7 +5421,8 @@
         "fixedIn": "5.3.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q3j3-w37x-hq2q"
+    "url": "https://github.com/advisories/GHSA-q3j3-w37x-hq2q",
+    "epss": 0.0128
   },
   {
     "id": "CVE-2020-15094",
@@ -5163,7 +5440,8 @@
         "fixedIn": "4.4.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-754h-5r27-7x3r"
+    "url": "https://github.com/advisories/GHSA-754h-5r27-7x3r",
+    "epss": 0.03043
   },
   {
     "id": "CVE-2019-18887",
@@ -5189,7 +5467,8 @@
         "fixedIn": "4.3.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-q8hg-pf8v-cxrv"
+    "url": "https://github.com/advisories/GHSA-q8hg-pf8v-cxrv",
+    "epss": 0.01338
   },
   {
     "id": "CVE-2015-4050",
@@ -5215,7 +5494,8 @@
         "fixedIn": null
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qmqw-mpqp-mr54"
+    "url": "https://github.com/advisories/GHSA-qmqw-mpqp-mr54",
+    "epss": 0.08211
   },
   {
     "id": "CVE-2015-2308",
@@ -5237,7 +5517,8 @@
         "fixedIn": "2.6.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5c58-w9xc-qcj9"
+    "url": "https://github.com/advisories/GHSA-5c58-w9xc-qcj9",
+    "epss": 0.01338
   },
   {
     "id": "CVE-2014-5245",
@@ -5259,7 +5540,8 @@
         "fixedIn": "2.5.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wvjv-p5rr-mmqm"
+    "url": "https://github.com/advisories/GHSA-wvjv-p5rr-mmqm",
+    "epss": 0.00812
   },
   {
     "id": "CVE-2026-45068",
@@ -5285,7 +5567,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xx3c-qf5g-hc39"
+    "url": "https://github.com/advisories/GHSA-xx3c-qf5g-hc39",
+    "epss": 0.00407
   },
   {
     "id": "CVE-2026-45070",
@@ -5311,7 +5594,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vqc8-7275-q272"
+    "url": "https://github.com/advisories/GHSA-vqc8-7275-q272",
+    "epss": 0.00292
   },
   {
     "id": "CVE-2026-45067",
@@ -5337,7 +5621,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qpmx-3rfj-7rhv"
+    "url": "https://github.com/advisories/GHSA-qpmx-3rfj-7rhv",
+    "epss": 0.0065
   },
   {
     "id": "CVE-2019-18888",
@@ -5351,7 +5636,8 @@
         "fixedIn": "4.3.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xhh6-956q-4q69"
+    "url": "https://github.com/advisories/GHSA-xhh6-956q-4q69",
+    "epss": 0.02248
   },
   {
     "id": "CVE-2026-24739",
@@ -5381,7 +5667,8 @@
         "fixedIn": "8.0.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-r39x-jcww-82v6"
+    "url": "https://github.com/advisories/GHSA-r39x-jcww-82v6",
+    "epss": 0.00231
   },
   {
     "id": "CVE-2024-51736",
@@ -5403,7 +5690,8 @@
         "fixedIn": "7.1.7"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qq5c-677p-737q"
+    "url": "https://github.com/advisories/GHSA-qq5c-677p-737q",
+    "epss": 0.00428
   },
   {
     "id": "CVE-2026-45305",
@@ -5429,7 +5717,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9frc-8383-795m"
+    "url": "https://github.com/advisories/GHSA-9frc-8383-795m",
+    "epss": 0.00804
   },
   {
     "id": "CVE-2026-45304",
@@ -5455,7 +5744,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4qpc-3hr4-r2p4"
+    "url": "https://github.com/advisories/GHSA-4qpc-3hr4-r2p4",
+    "epss": 0.00804
   },
   {
     "id": "CVE-2026-45133",
@@ -5481,7 +5771,8 @@
         "fixedIn": "8.0.12"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-c2p3-7m5p-cv8x"
+    "url": "https://github.com/advisories/GHSA-c2p3-7m5p-cv8x",
+    "epss": 0.0074
   },
   {
     "id": "CVE-2026-109413",
@@ -5507,7 +5798,8 @@
         "fixedIn": "8.1.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2v3c-qxhr-7vpv"
+    "url": "https://github.com/advisories/GHSA-2v3c-qxhr-7vpv",
+    "epss": 0.00395
   },
   {
     "id": "CVE-2013-1397",
@@ -5529,7 +5821,8 @@
         "fixedIn": "2.2.0-BETA2"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7w53-hfpw-rg3g"
+    "url": "https://github.com/advisories/GHSA-7w53-hfpw-rg3g",
+    "epss": 0.01619
   },
   {
     "id": "CVE-2013-1348",
@@ -5543,7 +5836,8 @@
         "fixedIn": "2.0.22"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2r5h-6r7v-5m7c"
+    "url": "https://github.com/advisories/GHSA-2r5h-6r7v-5m7c",
+    "epss": 0.01619
   },
   {
     "id": "GHSA-7cvr-xhm5-x998",
@@ -5571,7 +5865,8 @@
         "fixedIn": "3.27.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-h8vq-8gpg-mhcg"
+    "url": "https://github.com/advisories/GHSA-h8vq-8gpg-mhcg",
+    "epss": 0.00239
   },
   {
     "id": "CVE-2026-48807",
@@ -5585,7 +5880,8 @@
         "fixedIn": "3.27.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8x9c-rmqh-456c"
+    "url": "https://github.com/advisories/GHSA-8x9c-rmqh-456c",
+    "epss": 0.00215
   },
   {
     "id": "CVE-2026-48806",
@@ -5599,7 +5895,8 @@
         "fixedIn": "3.27.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5v5v-ww74-355v"
+    "url": "https://github.com/advisories/GHSA-5v5v-ww74-355v",
+    "epss": 0.00234
   },
   {
     "id": "CVE-2026-48805",
@@ -5613,7 +5910,8 @@
         "fixedIn": "3.27.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-p42q-9prx-q5wq"
+    "url": "https://github.com/advisories/GHSA-p42q-9prx-q5wq",
+    "epss": 0.0027
   },
   {
     "id": "CVE-2026-47732",
@@ -5627,7 +5925,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-pr2w-4gpj-cpq4"
+    "url": "https://github.com/advisories/GHSA-pr2w-4gpj-cpq4",
+    "epss": 0.00439
   },
   {
     "id": "CVE-2026-47730",
@@ -5641,7 +5940,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2g2g-8p8h-fgwm"
+    "url": "https://github.com/advisories/GHSA-2g2g-8p8h-fgwm",
+    "epss": 0.00169
   },
   {
     "id": "CVE-2026-46640",
@@ -5655,7 +5955,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-45vw-wh46-2vx8"
+    "url": "https://github.com/advisories/GHSA-45vw-wh46-2vx8",
+    "epss": 0.00525
   },
   {
     "id": "CVE-2026-46639",
@@ -5669,7 +5970,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-mm6w-gr99-p3jj"
+    "url": "https://github.com/advisories/GHSA-mm6w-gr99-p3jj",
+    "epss": 0.00426
   },
   {
     "id": "CVE-2026-46638",
@@ -5683,7 +5985,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7fxw-r6jv-74c8"
+    "url": "https://github.com/advisories/GHSA-7fxw-r6jv-74c8",
+    "epss": 0.00265
   },
   {
     "id": "CVE-2026-46636",
@@ -5697,7 +6000,8 @@
         "fixedIn": "3.27.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq"
+    "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq",
+    "epss": 0.0039
   },
   {
     "id": "CVE-2026-46635",
@@ -5711,7 +6015,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vcc8-phrv-43wj"
+    "url": "https://github.com/advisories/GHSA-vcc8-phrv-43wj",
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-46634",
@@ -5725,7 +6030,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-24x9-r6q4-q93w"
+    "url": "https://github.com/advisories/GHSA-24x9-r6q4-q93w",
+    "epss": 0.00512
   },
   {
     "id": "CVE-2026-46633",
@@ -5739,7 +6045,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7p85-w9px-jpjp"
+    "url": "https://github.com/advisories/GHSA-7p85-w9px-jpjp",
+    "epss": 0.00905
   },
   {
     "id": "CVE-2026-46628",
@@ -5753,7 +6060,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4j38-f5cw-54h7"
+    "url": "https://github.com/advisories/GHSA-4j38-f5cw-54h7",
+    "epss": 0.00169
   },
   {
     "id": "CVE-2026-24425",
@@ -5771,7 +6079,8 @@
         "fixedIn": "3.26.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2q52-x2ff-qgfr"
+    "url": "https://github.com/advisories/GHSA-2q52-x2ff-qgfr",
+    "epss": 0.00771
   },
   {
     "id": "CVE-2025-24374",
@@ -5785,7 +6094,8 @@
         "fixedIn": "3.19.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-3xg3-cgvq-2xwr"
+    "url": "https://github.com/advisories/GHSA-3xg3-cgvq-2xwr",
+    "epss": 0.00298
   },
   {
     "id": "CVE-2024-51755",
@@ -5803,7 +6113,8 @@
         "fixedIn": "3.14.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jjxq-ff2g-95vh"
+    "url": "https://github.com/advisories/GHSA-jjxq-ff2g-95vh",
+    "epss": 0.00429
   },
   {
     "id": "CVE-2024-51754",
@@ -5821,7 +6132,8 @@
         "fixedIn": "3.14.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6377-hfv9-hqf6"
+    "url": "https://github.com/advisories/GHSA-6377-hfv9-hqf6",
+    "epss": 0.00435
   },
   {
     "id": "CVE-2024-45411",
@@ -5847,7 +6159,8 @@
         "fixedIn": "3.11.1"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-6j75-5wfj-gh66"
+    "url": "https://github.com/advisories/GHSA-6j75-5wfj-gh66",
+    "epss": 0.00842
   },
   {
     "id": "CVE-2022-39261",
@@ -5869,7 +6182,8 @@
         "fixedIn": "3.4.3"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-52m2-vc4m-jj33"
+    "url": "https://github.com/advisories/GHSA-52m2-vc4m-jj33",
+    "epss": 0.03303
   },
   {
     "id": "CVE-2022-23614",
@@ -5887,7 +6201,8 @@
         "fixedIn": "3.3.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5mv2-rx3q-4w2v"
+    "url": "https://github.com/advisories/GHSA-5mv2-rx3q-4w2v",
+    "epss": 0.08406
   },
   {
     "id": "CVE-2019-9942",
@@ -5905,7 +6220,8 @@
         "fixedIn": "2.7.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-vxrc-68xx-x48g"
+    "url": "https://github.com/advisories/GHSA-vxrc-68xx-x48g",
+    "epss": 0.01405
   },
   {
     "id": "CVE-2015-7809",
@@ -5919,7 +6235,8 @@
         "fixedIn": "1.20.0"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-xw83-pwrm-9j74"
+    "url": "https://github.com/advisories/GHSA-xw83-pwrm-9j74",
+    "epss": 0.03398
   },
   {
     "id": "CVE-2020-13870",
@@ -5933,7 +6250,8 @@
         "fixedIn": "1.5.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-69ww-wv3j-mhg4"
+    "url": "https://github.com/advisories/GHSA-69ww-wv3j-mhg4",
+    "epss": 0.0054
   },
   {
     "id": "CVE-2020-13869",
@@ -5947,7 +6265,8 @@
         "fixedIn": "1.5.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-jhhf-c849-3rh2"
+    "url": "https://github.com/advisories/GHSA-jhhf-c849-3rh2",
+    "epss": 0.0054
   },
   {
     "id": "CVE-2020-13868",
@@ -5961,7 +6280,8 @@
         "fixedIn": "1.5.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4r8c-pj7x-m5jx"
+    "url": "https://github.com/advisories/GHSA-4r8c-pj7x-m5jx",
+    "epss": 0.00428
   },
   {
     "id": "GHSA-cvpc-hccg-wmw4",
@@ -5993,7 +6313,8 @@
         "fixedIn": "2.2.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-9rg8-2wvr-fgjh"
+    "url": "https://github.com/advisories/GHSA-9rg8-2wvr-fgjh",
+    "epss": 0.00238
   },
   {
     "id": "CVE-2026-76087",
@@ -6011,7 +6332,8 @@
         "fixedIn": "2.2.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-584p-f93j-wpgc"
+    "url": "https://github.com/advisories/GHSA-584p-f93j-wpgc",
+    "epss": 0.00313
   },
   {
     "id": "CVE-2026-76086",
@@ -6029,7 +6351,8 @@
         "fixedIn": "2.2.23"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v3f3-cmj4-cvj9"
+    "url": "https://github.com/advisories/GHSA-v3f3-cmj4-cvj9",
+    "epss": 0.00292
   },
   {
     "id": "CVE-2026-52889",
@@ -6043,7 +6366,8 @@
         "fixedIn": "3.1.27"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-565m-g33j-jq96"
+    "url": "https://github.com/advisories/GHSA-565m-g33j-jq96",
+    "epss": 0.00854
   },
   {
     "id": "CVE-2026-47266",
@@ -6061,7 +6385,8 @@
         "fixedIn": "2.2.21"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-pgxq-p76c-x9cg"
+    "url": "https://github.com/advisories/GHSA-pgxq-p76c-x9cg",
+    "epss": 0.00312
   },
   {
     "id": "CVE-2026-45697",
@@ -6079,7 +6404,8 @@
         "fixedIn": "2.2.20"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-x7m9-mwc2-g6w2"
+    "url": "https://github.com/advisories/GHSA-x7m9-mwc2-g6w2",
+    "epss": 0.00475
   },
   {
     "id": "CVE-2025-32427",
@@ -6093,7 +6419,8 @@
         "fixedIn": "2.1.44"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-p9hh-mh5x-wvx3"
+    "url": "https://github.com/advisories/GHSA-p9hh-mh5x-wvx3",
+    "epss": 0.00239
   },
   {
     "id": "CVE-2025-32426",
@@ -6107,7 +6434,8 @@
         "fixedIn": "2.1.44"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-2xm2-23ff-p8ww"
+    "url": "https://github.com/advisories/GHSA-2xm2-23ff-p8ww",
+    "epss": 0.00236
   },
   {
     "id": "CVE-2024-35191",
@@ -6121,7 +6449,8 @@
         "fixedIn": "2.1.6"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-v45m-hxqp-fwf5"
+    "url": "https://github.com/advisories/GHSA-v45m-hxqp-fwf5",
+    "epss": 0.00253
   },
   {
     "id": "CVE-2020-13459",
@@ -6135,7 +6464,8 @@
         "fixedIn": "2.0.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-p7rm-gh9g-5fr8"
+    "url": "https://github.com/advisories/GHSA-p7rm-gh9g-5fr8",
+    "epss": 0.0054
   },
   {
     "id": "CVE-2020-13458",
@@ -6149,7 +6479,8 @@
         "fixedIn": "2.0.9"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5v5q-3m7m-97j7"
+    "url": "https://github.com/advisories/GHSA-5v5q-3m7m-97j7",
+    "epss": 0.00484
   },
   {
     "id": "CVE-2020-13486",
@@ -6163,7 +6494,8 @@
         "fixedIn": "1.2.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-m69r-4h68-xq7j"
+    "url": "https://github.com/advisories/GHSA-m69r-4h68-xq7j",
+    "epss": 0.0068
   },
   {
     "id": "CVE-2020-13485",
@@ -6177,7 +6509,8 @@
         "fixedIn": "1.2.8"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-wxvr-qqm7-6h65"
+    "url": "https://github.com/advisories/GHSA-wxvr-qqm7-6h65",
+    "epss": 0.01355
   },
   {
     "id": "GHSA-r7cg-qjjm-xhqq",
@@ -6219,7 +6552,8 @@
         "fixedIn": "15.31.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-68jq-c3rv-pcrr"
+    "url": "https://github.com/advisories/GHSA-68jq-c3rv-pcrr",
+    "epss": 0.00965
   },
   {
     "id": "CVE-2026-39850",
@@ -6233,7 +6567,8 @@
         "fixedIn": "2.0.55"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-5vpg-rj7q-qpw2"
+    "url": "https://github.com/advisories/GHSA-5vpg-rj7q-qpw2",
+    "epss": 0.00473
   },
   {
     "id": "CVE-2024-58136",
@@ -6248,7 +6583,8 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-ggwg-cmwp-46r5",
-    "kev": true
+    "kev": true,
+    "epss": 0.9185
   },
   {
     "id": "CVE-2024-4990",
@@ -6262,7 +6598,8 @@
         "fixedIn": "2.0.49.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cjcc-p67m-7qxm"
+    "url": "https://github.com/advisories/GHSA-cjcc-p67m-7qxm",
+    "epss": 0.80232
   },
   {
     "id": "CVE-2024-32877",
@@ -6276,7 +6613,8 @@
         "fixedIn": "2.0.49.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-qg5r-95m4-mjgj"
+    "url": "https://github.com/advisories/GHSA-qg5r-95m4-mjgj",
+    "epss": 0.00347
   },
   {
     "id": "CVE-2020-15148",
@@ -6290,7 +6628,8 @@
         "fixedIn": "2.0.38"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-699q-wcff-g9mj"
+    "url": "https://github.com/advisories/GHSA-699q-wcff-g9mj",
+    "epss": 0.77538
   },
   {
     "id": "CVE-2018-6010",
@@ -6304,7 +6643,8 @@
         "fixedIn": "2.0.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-8gfq-c54m-3rf6"
+    "url": "https://github.com/advisories/GHSA-8gfq-c54m-3rf6",
+    "epss": 0.02883
   },
   {
     "id": "CVE-2018-6009",
@@ -6318,7 +6658,8 @@
         "fixedIn": "2.0.14"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cwhm-272p-3wj9"
+    "url": "https://github.com/advisories/GHSA-cwhm-272p-3wj9",
+    "epss": 0.00597
   },
   {
     "id": "CVE-2018-20745",
@@ -6332,7 +6673,8 @@
         "fixedIn": "2.0.16"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-cr6r-6xm9-ww22"
+    "url": "https://github.com/advisories/GHSA-cr6r-6xm9-ww22",
+    "epss": 0.00544
   },
   {
     "id": "CVE-2017-7271",
@@ -6346,7 +6688,8 @@
         "fixedIn": "2.0.11"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4xh9-5vh8-3p58"
+    "url": "https://github.com/advisories/GHSA-4xh9-5vh8-3p58",
+    "epss": 0.01042
   },
   {
     "id": "CVE-2017-11516",
@@ -6360,7 +6703,8 @@
         "fixedIn": "2.0.13"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-4c64-w8fg-xcq2"
+    "url": "https://github.com/advisories/GHSA-4c64-w8fg-xcq2",
+    "epss": 0.00832
   },
   {
     "id": "CVE-2015-5467",
@@ -6374,7 +6718,8 @@
         "fixedIn": "2.0.5"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-7cfq-72w2-24q4"
+    "url": "https://github.com/advisories/GHSA-7cfq-72w2-24q4",
+    "epss": 0.00884
   },
   {
     "id": "CVE-2015-3397",
@@ -6388,6 +6733,7 @@
         "fixedIn": "2.0.4"
       }
     ],
-    "url": "https://github.com/advisories/GHSA-w2xx-jp9f-gp8g"
+    "url": "https://github.com/advisories/GHSA-w2xx-jp9f-gp8g",
+    "epss": 0.02381
   }
 ]

@@ -165,3 +165,26 @@ test('|raw on an interpolated string is reported, and request data in it is high
 test('|raw on a literal with a variable filter argument is reported', () => {
   assert.deepEqual(findings("{{ 'x'|replace({'x': userInput})|raw }}"), ['1:xss-raw-output']);
 });
+
+test('per-visitor content inside {% cache %} is reported once per block', () => {
+  const source = [
+    '{% cache %}',                                          // 1
+    '  <p>Hi {{ currentUser.friendlyName }}</p>',            // 2
+    '  {{ csrfInput() }}',                                   // 3
+    '{% endcache %}',                                        // 4
+    '{% cache unless currentUser %}{{ currentUser ? "x" }}{% endcache %}', // 5
+    '{% cache %}<form method="post">{{ csrfInput({ async: true }) }}</form>{% endcache %}', // 6
+    '{% cache %}{{ craft.app.request.getParam("q") }}{% endcache %}', // 7
+    '{{ currentUser.email }}',                               // 8
+    '{% cache %}{% requireLogin %}{% endcache %}',           // 9
+  ].join('\n');
+  const found = analyzeTemplateSource(source, 'page.twig')
+    .filter((i) => i.pattern === 'cache-user-specific')
+    .map((i) => i.line);
+  assert.deepEqual(found, [2, 7, 9]);
+});
+
+test('{% cache %} findings can be suppressed inline', () => {
+  const source = '{% cache %}\n{# craft-audit-disable-next-line cache-user-specific #}\n{{ currentUser.email }}\n{% endcache %}';
+  assert.equal(analyzeTemplateSource(source, 'page.twig').filter((i) => i.pattern === 'cache-user-specific').length, 0);
+});
