@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
+### Fixed
+- The GitHub Action description is under the Marketplace's 125-character limit, so the Action can be listed.
+
 ## [1.1.0] - 2026-12-21
 
 First release published to npm. 1.0.0 was never published or tagged.
