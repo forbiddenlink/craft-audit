@@ -380,7 +380,7 @@ See [docs/integrations.md](docs/integrations.md) for detailed configuration.
     security-events: write
   steps:
     - uses: actions/checkout@v5
-    - uses: forbiddenlink/craft-audit@main   # pin to a release tag once one exists
+    - uses: forbiddenlink/craft-audit@v1.1.1
       with:
         exit-threshold: high
         args: --preset strict
