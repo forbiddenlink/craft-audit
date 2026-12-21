@@ -2,7 +2,44 @@
 
 Craft Audit supports SARIF output that integrates with GitHub Code Scanning to surface findings directly in pull requests and the Security tab.
 
-## Basic Setup
+## Using the action
+
+The repository is a composite GitHub Action. It builds craft-audit, runs `craft-audit audit` with SARIF output, uploads the report to Code Scanning, and then fails the step when an issue reaches `exit-threshold`.
+
+```yaml
+name: Craft Audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: forbiddenlink/craft-audit@main   # pin to a release tag once one exists
+        with:
+          path: .
+          exit-threshold: high
+          args: --preset strict
+```
+
+| Input | Default | Meaning |
+|---|---|---|
+| `path` | `.` | Craft project path, relative to the workspace |
+| `output-file` | `craft-audit.sarif` | Where the SARIF report is written |
+| `exit-threshold` | `high` | Lowest severity that fails the step (`none` never fails) |
+| `args` | | Extra `craft-audit audit` arguments |
+| `upload-sarif` | `true` | Upload to Code Scanning (needs `security-events: write`) |
+| `node-version` | `22` | Node.js used to build and run craft-audit |
+
+Outputs: `sarif-file` and `exit-code`. Composer checks need PHP and Composer on the runner; add `shivammathur/setup-php` and `composer install` before the action, as in the manual setup below.
+
+## Manual setup
 
 ```yaml
 name: Craft Audit

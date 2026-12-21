@@ -1,0 +1,84 @@
+name: Release
+
+# Manual only. Nothing here runs on push or tag. Run it from the Actions tab:
+# leave "dry-run" checked to see exactly what would be published, uncheck it
+# to publish to npm with a provenance statement and create the GitHub release.
+#
+# Before the first real run:
+#   - Settle the package name in package.json (craft-audit is free on npm today).
+#   - Add an npm automation token as the NPM_TOKEN repository secret, or switch
+#     the publish step to npm trusted publishing once the package exists.
+#   - Bump "version" in package.json and add the CHANGELOG entry on main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Pack and validate only; publish nothing.
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the tag and GitHub release
+      id-token: write # npm provenance
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, type check, build and test
+        run: |
+          pnpm run lint
+          pnpm run check
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "::error::Tag v$version already exists. Bump the version in package.json first."
+            exit 1
+          fi
+
+      - name: Pack (dry run)
+        if: inputs.dry-run
+        run: npm publish --dry-run --access public
+
+      - name: Publish to npm
+        if: ${{ !inputs.dry-run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+
+      - name: Create GitHub release
+        if: ${{ !inputs.dry-run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes

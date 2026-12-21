@@ -52,6 +52,34 @@ jobs:
       - name: CLI smoke test
         run: node dist/cli.js --help
 
+  action:
+    # Runs the published GitHub Action (action.yml) against the fixture project.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run craft-audit action
+        id: audit
+        uses: ./
+        with:
+          path: test-craft-project
+          exit-threshold: none
+          upload-sarif: 'false'
+
+      - name: Check action outputs
+        env:
+          SARIF: ${{ steps.audit.outputs.sarif-file }}
+          CODE: ${{ steps.audit.outputs.exit-code }}
+        run: |
+          test "$CODE" = 0
+          node -e "const r = JSON.parse(require('fs').readFileSync(process.env.SARIF, 'utf8')).runs[0]; if (!r.results.length) process.exit(1); console.log(r.results.length + ' results')"
+
   sarif:
     runs-on: ubuntu-latest
     timeout-minutes: 10

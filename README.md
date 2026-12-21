@@ -46,6 +46,13 @@ node dist/cli.js --version
 
 Examples below use `craft-audit` for brevity; run them as `node dist/cli.js` from the clone until the package is published.
 
+Or run it from Docker, with PHP and Composer included:
+
+```bash
+docker build -t craft-audit https://github.com/forbiddenlink/craft-audit.git
+docker run --rm -v "$PWD:/project:ro" craft-audit audit /project
+```
+
 ## Quick Start
 
 ```bash
@@ -365,7 +372,21 @@ See [docs/integrations.md](docs/integrations.md) for detailed configuration.
 
 ## CI/CD
 
-- **GitHub Actions** — SARIF upload to Code Scanning. See [docs/github-actions.md](docs/github-actions.md).
+- **GitHub Actions** — the repo is a GitHub Action that builds craft-audit, runs it and uploads SARIF to Code Scanning:
+
+  ```yaml
+  permissions:
+    contents: read
+    security-events: write
+  steps:
+    - uses: actions/checkout@v5
+    - uses: forbiddenlink/craft-audit@main   # pin to a release tag once one exists
+      with:
+        exit-threshold: high
+        args: --preset strict
+  ```
+
+  Inputs: `path`, `output-file`, `exit-threshold`, `args`, `upload-sarif`, `node-version`. See [docs/github-actions.md](docs/github-actions.md).
 - **Bitbucket Pipelines** — Code Insights integration. See [docs/bitbucket-pipelines.md](docs/bitbucket-pipelines.md).
 
 ## VS Code Extension
