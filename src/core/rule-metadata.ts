@@ -525,6 +525,51 @@ const RULE_METADATA: Record<string, RuleMetadata> = {
     description: 'The site reports a PHP version whose security support ends within a year.',
     helpUri: 'https://www.php.net/supported-versions.php',
   },
+  'security/xss-raw-output': {
+    title: 'Unescaped output with |raw',
+    description: 'Output passes through |raw, so HTML in the value reaches the page unescaped. High severity when the value comes from the request.',
+    helpUri: 'https://craftcms.com/docs/5.x/development/twig#escaping',
+  },
+  'security/ssti-dynamic-include': {
+    title: 'Dynamic template path or template_from_string()',
+    description: 'A template name or template source is built from a variable, which can allow server-side template injection if the value is user-controlled.',
+    helpUri: 'https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection',
+  },
+  'template/dump-call': {
+    title: 'dump() left in a template',
+    description: 'dump() prints internal data when devMode is on and should not ship.',
+    helpUri: 'https://craftcms.com/docs/5.x/development/twig#debugging',
+  },
+  'template/include-tag': {
+    title: '{% include %} tag instead of include()',
+    description: 'Twig recommends the include() function, which supports the same options and can be used in expressions.',
+    helpUri: 'https://twig.symfony.com/doc/3.x/functions/include.html',
+  },
+  'template/any-status-query': {
+    title: 'Query returns elements of every status',
+    description: 'status(null) or anyStatus() returns disabled, pending and expired elements. Element queries already default to live elements.',
+    helpUri: 'https://docs.craftcms.com/api/v5/craft-elements-db-entryquery.html#method-status',
+  },
+  'runtime/plugin-security-failed': {
+    title: 'Plugin vulnerability scan failed',
+    description: 'Plugin and dependency advisory matching did not complete and findings are incomplete.',
+  },
+  'runtime/php-hardening-failed': {
+    title: 'PHP hardening check failed',
+    description: 'PHP and container hardening checks did not complete and findings are incomplete.',
+  },
+  'runtime/composer-supply-chain-failed': {
+    title: 'Composer supply-chain check failed',
+    description: 'Composer supply-chain checks did not complete and findings are incomplete.',
+  },
+  'runtime/exposure-probes-failed': {
+    title: 'Exposure probes failed',
+    description: 'Live exposure probes did not complete and findings are incomplete.',
+  },
+  'runtime/craft5-migration-failed': {
+    title: 'Craft 5 migration check failed',
+    description: 'Craft 4 to 5 migration checks did not complete and findings are incomplete.',
+  },
 };
 
 export function getRuleMetadata(ruleId: string): RuleMetadata | undefined {
@@ -1188,6 +1233,66 @@ const EXTENDED_RULE_METADATA: Record<string, ExtendedRuleMetadata> = {
     severity: 'medium',
     category: 'security',
     fixGuidance: 'Plan the PHP upgrade before security support ends.',
+  },
+  'security/xss-raw-output': {
+    ...RULE_METADATA['security/xss-raw-output'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Remove |raw, or sanitize with |purify (HTML Purifier) when markup is required.',
+  },
+  'security/ssti-dynamic-include': {
+    ...RULE_METADATA['security/ssti-dynamic-include'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Use literal template paths or check the value against an allowlist.',
+  },
+  'template/dump-call': {
+    ...RULE_METADATA['template/dump-call'],
+    severity: 'medium',
+    category: 'template',
+    fixGuidance: 'Remove dump() calls before deploying.',
+  },
+  'template/include-tag': {
+    ...RULE_METADATA['template/include-tag'],
+    severity: 'low',
+    category: 'template',
+    fixGuidance: 'Replace {% include \'x\' %} with {{ include(\'x\') }}.',
+  },
+  'template/any-status-query': {
+    ...RULE_METADATA['template/any-status-query'],
+    severity: 'low',
+    category: 'template',
+    fixGuidance: 'Remove .status(null) / .anyStatus() unless the template is restricted to signed-in editors.',
+  },
+  'runtime/plugin-security-failed': {
+    ...RULE_METADATA['runtime/plugin-security-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'runtime/php-hardening-failed': {
+    ...RULE_METADATA['runtime/php-hardening-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'runtime/composer-supply-chain-failed': {
+    ...RULE_METADATA['runtime/composer-supply-chain-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'runtime/exposure-probes-failed': {
+    ...RULE_METADATA['runtime/exposure-probes-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'runtime/craft5-migration-failed': {
+    ...RULE_METADATA['runtime/craft5-migration-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
   },
 };
 

@@ -112,3 +112,29 @@ test('most metadata entries have helpUri', () => {
     assert.ok(meta.helpUri.startsWith('https://'), `helpUri for "${ruleId}" should start with https://`);
   }
 });
+
+// ── Every rule ID the code can emit has metadata ────────────────────────
+
+test('every rule ID literal in src has extended metadata', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { getAllRuleIds, getExtendedRuleMetadata } = require('../dist/core/rule-metadata');
+  const { TEMPLATE_PATTERNS } = require('../dist/core/template-patterns');
+  const known = new Set(getAllRuleIds());
+  const found = new Set(Object.values(TEMPLATE_PATTERNS).map((p) => p.ruleId));
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (full.endsWith('.ts')) {
+        const source = fs.readFileSync(full, 'utf8');
+        for (const m of source.matchAll(/['`]((?:template|security|system|runtime|visual)\/[a-z0-9-]+)['`]/g)) found.add(m[1]);
+      }
+    }
+  };
+  walk(path.join(__dirname, '..', 'src'));
+
+  const missing = [...found].filter((id) => !known.has(id) || !getExtendedRuleMetadata(id)).sort();
+  assert.deepEqual(missing, [], `Rule IDs without metadata: ${missing.join(', ')}`);
+});

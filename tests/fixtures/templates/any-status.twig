@@ -1,0 +1,21 @@
+{# Test fixture for queries that include every element status #}
+
+{# Test 1: LOW - status(null) returns disabled and expired entries #}
+{% for entry in craft.entries.section('news').status(null).limit(10).all() %}
+  <p>{{ entry.title }}</p>
+{% endfor %}
+
+{# Test 2: LOW - anyStatus() #}
+{% set drafts = craft.entries.section('blog').anyStatus().limit(5).all() %}
+
+{# Test 3: SAFE - default status, nothing to flag #}
+{% for entry in craft.entries.section('blog').limit(10).all() %}
+  <p>{{ entry.title }}</p>
+{% endfor %}
+
+{# Test 4: SAFE - explicit status list #}
+{% set upcoming = craft.entries.section('events').status(['live', 'pending']).limit(10).all() %}
+
+{# Test 5: SUPPRESSED by canonical rule ID #}
+{# craft-audit-disable-next-line template/any-status-query #}
+{% set all = craft.entries.section('archive').status(null).limit(10).all() %}

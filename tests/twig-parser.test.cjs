@@ -64,7 +64,7 @@ test('multi-line set is resolved as the loop query', () => {
     '  .all() %}',
     '{% for item in news %}{{ item.title }}{% endfor %}',
   ].join('\n');
-  assert.deepEqual(findings(source), ['3:missing-limit', '3:missing-status-filter']);
+  assert.deepEqual(findings(source), ['3:missing-limit']);
 });
 
 test('key, value loops use the value variable', () => {

@@ -63,10 +63,10 @@ export const TEMPLATE_PATTERNS = {
     docsUrl: 'https://craftcms.com/docs/5.x/development/element-queries',
     confidence: 0.8,
   },
-  'missing-status-filter': {
-    ruleId: 'template/missing-status-filter',
-    docsUrl: 'https://craftcms.com/docs/5.x/development/element-queries#status',
-    confidence: 0.7,
+  'any-status-query': {
+    ruleId: 'template/any-status-query',
+    docsUrl: 'https://docs.craftcms.com/api/v5/craft-elements-db-entryquery.html#method-status',
+    confidence: 0.75,
   },
   'dump-call': { ruleId: 'template/dump-call', docsUrl: 'https://craftcms.com/docs/5.x/development/twig#debugging', confidence: 0.98 },
   'include-tag': {

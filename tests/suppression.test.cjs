@@ -40,7 +40,7 @@ test('RULE_ID_TO_SUPPRESSION_TAG has entries for all expected rules', () => {
     'template/mixed-loading-strategy',
     'security/xss-raw-output',
     'security/ssti-dynamic-include',
-    'template/missing-status-filter',
+    'template/any-status-query',
     'template/dump-call',
     'template/include-tag',
     'template/form-missing-csrf',

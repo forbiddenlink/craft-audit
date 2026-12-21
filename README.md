@@ -198,7 +198,7 @@ See [docs/presets.md](docs/presets.md) for details.
 | `template/mixed-loading-strategy` | Mixed `.with()` and `.eagerly()` usage |
 | `security/xss-raw-output` | Unescaped raw output (XSS risk) |
 | `security/ssti-dynamic-include` | Dynamic include/embed (SSTI risk) |
-| `template/missing-status-filter` | Missing `.status()` on `.all()` queries |
+| `template/any-status-query` | `.status(null)` or `.anyStatus()` returns disabled and expired elements |
 | `template/dump-call` | Debug dump/dd call in template |
 | `template/include-tag` | Include tag usage |
 | `template/form-missing-csrf` | Form missing `{{ csrfInput() }}` |

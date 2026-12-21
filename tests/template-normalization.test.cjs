@@ -213,28 +213,23 @@ test('suppresses SSTI issues with disable comment', async () => {
   assert.equal(suppressedIssues.length, 0, 'SSTI issues with disable comment should be suppressed');
 });
 
-test('detects missing .status() filter on .all() queries', async () => {
+test('flags queries that include every element status', async () => {
   const issues = await analyzeTwigTemplates(FIXTURES_DIR);
-  const statusIssues = issues.filter((issue) => issue.file === 'status-filter.twig');
+  const lines = issues
+    .filter((issue) => issue.file === 'any-status.twig' && issue.ruleId === 'template/any-status-query')
+    .map((issue) => issue.line)
+    .sort((a, b) => a - b);
 
-  // Test 1: .all() without .status() - LOW
-  const missingStatus = statusIssues.find(
-    (issue) => issue.ruleId === 'template/missing-status-filter' && issue.line === 4
-  );
-  assert.ok(missingStatus, 'should detect .all() without .status() filter');
-  assert.equal(missingStatus.severity, 'low');
+  // status(null) and anyStatus() are flagged; default status, a status list and the suppressed line are not.
+  assert.deepEqual(lines, [4, 9]);
+  const first = issues.find((issue) => issue.file === 'any-status.twig' && issue.line === 4);
+  assert.equal(first.severity, 'low');
+});
 
-  // Test 2: Query with .status() should NOT be flagged
-  const withStatus = statusIssues.filter(
-    (issue) => issue.ruleId === 'template/missing-status-filter' && issue.line === 9
-  );
-  assert.equal(withStatus.length, 0, 'query with .status() should not be flagged');
-
-  // Test 4: Suppressed should NOT be flagged
-  const suppressed = statusIssues.filter(
-    (issue) => issue.ruleId === 'template/missing-status-filter' && issue.line === 17
-  );
-  assert.equal(suppressed.length, 0, 'suppressed missing-status-filter should not be flagged');
+test('default element queries are not flagged for a missing status filter', async () => {
+  const issues = await analyzeTwigTemplates(FIXTURES_DIR);
+  // Craft entry queries default to status('live'), so .all() without .status() is correct.
+  assert.equal(issues.filter((issue) => issue.ruleId === 'template/missing-status-filter').length, 0);
 });
 
 test('detects template injection payloads, open redirects and raw SQL', async () => {
