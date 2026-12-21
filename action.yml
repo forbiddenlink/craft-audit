@@ -1,5 +1,5 @@
 name: Craft Audit
-description: Audit a Craft CMS project for N+1 queries, template security, known CVEs and configuration risks, with SARIF for GitHub Code Scanning.
+description: Audit Craft CMS projects for N+1 queries, template security, known CVEs and config risks, with SARIF for code scanning.
 author: forbiddenlink
 branding:
   icon: shield
