@@ -609,3 +609,30 @@ test('audit exits by configured threshold', () => {
     /Command failed/
   );
 });
+
+test('SARIF and Bitbucket template paths are relative to the repository root', () => {
+  const projectPath = makeMinimalCraftProject();
+  fs.mkdirSync(path.join(projectPath, 'templates', '_partials'), { recursive: true });
+  fs.writeFileSync(
+    path.join(projectPath, 'templates', '_partials', 'list.twig'),
+    '{% for entry in craft.entries.all() %}{{ entry.title }}{% endfor %}\n',
+    'utf8'
+  );
+  const run = (format) =>
+    execFileSync(
+      'node',
+      [CLI_PATH, 'audit', projectPath, '--skip-system', '--skip-security', '--skip-visual', '--output', format, '--exit-threshold', 'none'],
+      { encoding: 'utf8' }
+    );
+
+  const sarif = JSON.parse(run('sarif'));
+  const uris = sarif.runs[0].results.map((r) => r.locations[0].physicalLocation.artifactLocation.uri);
+  assert.ok(uris.includes('templates/_partials/list.twig'), `SARIF uris: ${uris.join(', ')}`);
+
+  const bitbucket = JSON.stringify(JSON.parse(run('bitbucket')));
+  assert.ok(bitbucket.includes('"path":"templates/_partials/list.twig"'));
+
+  // JSON keeps the documented templates-relative path.
+  const json = JSON.parse(run('json'));
+  assert.ok(json.result.issues.some((issue) => issue.file === '_partials/list.twig'));
+});
