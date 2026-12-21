@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+tests
+docs
+vscode-craft-audit
+test-craft-project
+backstop_data
+assets
+examples
+*.sarif
