@@ -48,7 +48,7 @@ import {
   isSupportedAuditCiOutputFormat,
 } from '../core/config';
 import { applyDebugProfileCorrelation, loadDebugProfileEntries } from '../core/debug-correlation';
-import { getChangedTemplateIssuePathsWithStatus, resolveBaseRef } from '../core/git';
+import { getChangedTemplateIssuePathsWithStatus, repoPathPrefix, resolveBaseRef } from '../core/git';
 import { normalizeExitThreshold, shouldFailForThreshold } from '../core/exit-threshold';
 import { isPresetName, mergePresetAndCustomRuleSettings, PresetName } from '../core/presets';
 import { getQualityGate, getQualityGateNames, applyQualityGate } from '../core/quality-gates';
@@ -400,14 +400,23 @@ function applyDebugProfileEnrichment(
  * Bitbucket resolve paths against the repository root, so prefix them there.
  * The JSON formats keep their documented shape.
  */
-function withRepoRelativeTemplatePaths(result: AuditResult, templatesPath: string): AuditResult {
-  const prefix = path.relative(result.projectPath, templatesPath).split(path.sep).join('/');
-  if (!prefix || prefix.startsWith('..')) return result;
+/**
+ * Code scanning tools resolve paths from the repository root. Template
+ * findings are relative to templates/ and the rest to the project root, which
+ * is often a subfolder of the repository.
+ */
+function withRepoRelativePaths(result: AuditResult, templatesPath: string): AuditResult {
+  const templatePrefix = path.relative(result.projectPath, templatesPath).split(path.sep).join('/');
+  const repoPrefix = repoPathPrefix(result.projectPath) ?? '';
+  if (!templatePrefix && !repoPrefix) return result;
   return {
     ...result,
-    issues: result.issues.map((issue) =>
-      issue.category === 'template' && issue.file ? { ...issue, file: `${prefix}/${issue.file}` } : issue
-    ),
+    issues: result.issues.map((issue) => {
+      if (!issue.file || path.isAbsolute(issue.file)) return issue;
+      const inTemplates = issue.category === 'template' && templatePrefix && !templatePrefix.startsWith('..');
+      const file = inTemplates ? `${templatePrefix}/${issue.file}` : issue.file;
+      return { ...issue, file: `${repoPrefix}${file}` };
+    }),
   };
 }
 
@@ -424,11 +433,12 @@ function renderAndWriteOutput(
   } else if (outputFormat === 'json-stream') {
     renderedOutput = new JsonStreamReporter().toNdjson(result);
   } else if (outputFormat === 'sarif') {
-    renderedOutput = new SarifReporter().toSarif(withRepoRelativeTemplatePaths(result, templatesPath), {
+    renderedOutput = new SarifReporter().toSarif(withRepoRelativePaths(result, templatesPath), {
       category: options.sarifCategory,
+      projectRoot: repoPathPrefix(result.projectPath),
     });
   } else if (outputFormat === 'bitbucket') {
-    renderedOutput = new BitbucketInsightsReporter().toJson(withRepoRelativeTemplatePaths(result, templatesPath), {
+    renderedOutput = new BitbucketInsightsReporter().toJson(withRepoRelativePaths(result, templatesPath), {
       reportId: options.bitbucketReportId,
       reportLink: options.bitbucketReportLink,
     });

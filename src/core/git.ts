@@ -155,6 +155,15 @@ export function gitOutputLines(projectPath: string, args: string[]): string[] {
   return runGitDiff(projectPath, args);
 }
 
+/**
+ * Where `projectPath` sits inside its git work tree, with a trailing slash
+ * ('' at the root), or undefined when it is not in a work tree.
+ */
+export function repoPathPrefix(projectPath: string): string | undefined {
+  if (!canRunGit(projectPath) || !isInsideWorkTree(projectPath)) return undefined;
+  return runGitValue(projectPath, ['rev-parse', '--show-prefix']) ?? '';
+}
+
 function runGitValue(projectPath: string, args: string[]): string | undefined {
   try {
     const stdout = execFileSync('git', args, {

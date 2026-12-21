@@ -23,6 +23,8 @@ export interface SarifOptions {
   correlationGuid?: string;
   /** Include code snippets in output (default: true) */
   includeSnippets?: boolean;
+  /** Project folder inside the repository, with a trailing slash; anchors project-wide findings. */
+  projectRoot?: string;
 }
 
 /**
@@ -352,6 +354,8 @@ export class SarifReporter {
 
       // Build result
       const result = buildResult(issue, ruleId, ruleEntry.index, includeSnippets);
+      const anchor = result.locations?.[0]?.physicalLocation?.artifactLocation;
+      if (!issue.file && options.projectRoot && anchor) anchor.uri = `${options.projectRoot}${PROJECT_LEVEL_URI}`;
       results.push(result);
     }
 
