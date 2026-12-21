@@ -47,6 +47,7 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
 
 interface TemplatesCommandOptions {
   verbose?: boolean;
+  output?: string;
 }
 
 interface VisualCommandOptions {
@@ -230,12 +231,30 @@ program
   .description('Analyze Twig templates only')
   .argument('<path>', 'Path to templates directory')
   .option('-v, --verbose', 'Verbose output')
+  .option('--output <format>', 'Output format: console or json (issue paths are relative to <path>)', 'console')
   .action(async (templatesPath: string, options: TemplatesCommandOptions) => {
     const absolutePath = path.resolve(templatesPath);
     
     if (!fs.existsSync(absolutePath)) {
       console.error(chalk.red(`Error: Path does not exist: ${absolutePath}`));
       process.exitCode = 1;
+      return;
+    }
+
+    if (options.output !== 'console' && options.output !== 'json') {
+      console.error(chalk.red(`Error: templates supports only console or json output (received "${options.output}").`));
+      process.exitCode = 1;
+      return;
+    }
+
+    if (options.output === 'json') {
+      try {
+        const issues = await analyzeTwigTemplates(absolutePath, options.verbose);
+        process.stdout.write(`${JSON.stringify({ templatesPath: absolutePath, issues }, null, 2)}\n`);
+      } catch (error) {
+        console.error(error instanceof Error ? error.message : String(error));
+        process.exitCode = 1;
+      }
       return;
     }
 

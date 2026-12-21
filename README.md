@@ -91,7 +91,7 @@ craft-audit audit /path/to/craft-project --output sarif --sarif-category securit
 # Disable colored output (also respects NO_COLOR env var)
 craft-audit audit /path/to/craft-project --no-color
 
-# Templates only
+# Templates only (add --output json for machine-readable issues)
 craft-audit templates /path/to/templates
 
 # Visual regression

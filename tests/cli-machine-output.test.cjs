@@ -636,3 +636,16 @@ test('SARIF and Bitbucket template paths are relative to the repository root', (
   const json = JSON.parse(run('json'));
   assert.ok(json.result.issues.some((issue) => issue.file === '_partials/list.twig'));
 });
+
+test('templates --output json emits parseable issues relative to the path', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-audit-templates-'));
+  fs.mkdirSync(path.join(dir, 'blog'));
+  fs.writeFileSync(path.join(dir, 'blog', 'index.twig'), '{% for e in craft.entries.all() %}{{ e.title }}{% endfor %}\n', 'utf8');
+
+  const parsed = JSON.parse(execFileSync('node', [CLI_PATH, 'templates', dir, '--output', 'json'], { encoding: 'utf8' }));
+  assert.equal(parsed.templatesPath, dir);
+  assert.ok(parsed.issues.some((issue) => issue.ruleId === 'template/missing-limit' && issue.file === 'blog/index.twig'));
+
+  const bad = spawnSync('node', [CLI_PATH, 'templates', dir, '--output', 'sarif'], { encoding: 'utf8' });
+  assert.equal(bad.status, 1);
+});

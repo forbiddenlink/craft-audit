@@ -22,23 +22,28 @@ export interface CraftAuditIssue {
     sourceContext?: string;
 }
 
+type RawIssue = {
+    file?: string;
+    category?: string;
+    line: number;
+    column?: number;
+    ruleId: string;
+    message: string;
+    severity: string;
+    suggestion?: string;
+    sourceContext?: string;
+    fix?: {
+        safe: boolean;
+        search: string;
+        replacement: string;
+        description: string;
+    };
+};
+
+/** `templates --output json` prints { issues }; `audit --output json` nests them under result. */
 interface CraftAuditOutput {
-    issues: Array<{
-        file: string;
-        line: number;
-        column?: number;
-        ruleId: string;
-        message: string;
-        severity: string;
-        suggestion?: string;
-        sourceContext?: string;
-        fix?: {
-            safe: boolean;
-            search: string;
-            replacement: string;
-            description: string;
-        };
-    }>;
+    issues?: RawIssue[];
+    result?: { issues?: RawIssue[] };
 }
 
 export class CraftAuditRunner {
@@ -56,24 +61,13 @@ export class CraftAuditRunner {
                 // The templates command takes a directory path, not individual files.
                 // Pass the file's directory and filter results to the target file.
                 const templateDir = path.dirname(filePath);
-                const args = ['templates', templateDir, '--output', 'json', '--cache'];
-
-                if (config.configPath) {
-                    const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
-                    if (workspaceFolder) {
-                        args.push('--config', path.join(workspaceFolder.uri.fsPath, config.configPath));
-                    }
-                }
-
-                if (config.qualityGate) {
-                    args.push('--quality-gate', config.qualityGate);
-                }
+                const args = ['templates', templateDir, '--output', 'json'];
 
                 const output = await this.runCommand(config.executablePath, args, config.timeout);
-                const allIssues = this.parseOutput(output);
-                // Filter to only issues for the target file
+                // Issue paths are relative to the directory passed to `templates`.
+                const allIssues = this.parseOutput(output, () => templateDir);
                 const normalizedTarget = path.resolve(filePath);
-                return allIssues.filter(issue => path.resolve(issue.file) === normalizedTarget);
+                return allIssues.filter(issue => issue.file === normalizedTarget);
             }
         );
     }
@@ -102,7 +96,11 @@ export class CraftAuditRunner {
                 }
 
                 const output = await this.runCommand(config.executablePath, args, config.timeout, token);
-                const issues = this.parseOutput(output);
+                // Template findings are relative to templates/, everything else to the project root.
+                const root = workspaceFolder.uri.fsPath;
+                const issues = this.parseOutput(output, (category) =>
+                    category === 'template' ? path.join(root, 'templates') : root
+                );
 
                 // Group by file
                 const byFile = new Map<string, CraftAuditIssue[]>();
@@ -117,16 +115,16 @@ export class CraftAuditRunner {
         );
     }
 
-    async clearCache(): Promise<void> {
+    async clearCache(config: CraftAuditConfig): Promise<void> {
         const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
         if (!workspaceFolder) {
             return;
         }
 
         return new Promise((resolve, reject) => {
-            const proc = spawn('npx', ['craft-audit', 'cache', '--clear'], {
+            // No shell: the workspace path is passed as an argument, never parsed by a shell.
+            const proc = spawn(config.executablePath, ['audit', workspaceFolder, '--clear-cache'], {
                 cwd: workspaceFolder,
-                shell: true,
             });
 
             proc.on('close', (code) => {
@@ -212,25 +210,29 @@ export class CraftAuditRunner {
         });
     }
 
-    private parseOutput(output: string): CraftAuditIssue[] {
+    private parseOutput(output: string, baseDirFor: (category?: string) => string): CraftAuditIssue[] {
         if (!output.trim()) {
             return [];
         }
 
         try {
             const data: CraftAuditOutput = JSON.parse(output);
+            const raw = data.result?.issues ?? data.issues ?? [];
 
-            return (data.issues || []).map(issue => ({
-                file: issue.file,
-                line: issue.line,
-                column: issue.column,
-                rule: issue.ruleId,
-                message: issue.message,
-                severity: issue.severity,
-                suggestion: issue.suggestion,
-                fix: issue.fix,
-                sourceContext: issue.sourceContext,
-            }));
+            // Project-wide findings have no file and cannot become an editor diagnostic.
+            return raw
+                .filter((issue): issue is RawIssue & { file: string } => typeof issue.file === 'string' && issue.file.length > 0)
+                .map(issue => ({
+                    file: path.resolve(baseDirFor(issue.category), issue.file),
+                    line: issue.line,
+                    column: issue.column,
+                    rule: issue.ruleId,
+                    message: issue.message,
+                    severity: issue.severity,
+                    suggestion: issue.suggestion,
+                    fix: issue.fix,
+                    sourceContext: issue.sourceContext,
+                }));
         } catch (error) {
             this.outputChannel.appendLine(`Failed to parse output: ${error}`);
             this.outputChannel.appendLine(`Raw output: ${output}`);
