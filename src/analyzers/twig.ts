@@ -5,7 +5,7 @@ import { TemplateIssue } from '../types';
 import { AnalysisCache } from '../core/cache.js';
 import { logger } from '../core/logger.js';
 import { TEMPLATE_PATTERNS, isTemplatePattern } from '../core/template-patterns.js';
-import { analyzeTemplateSource, type RawTemplateIssue } from './twig-rules';
+import { analyzeTemplate, crossFileRelationIssues, type RawTemplateIssue, type TemplateFacts } from './twig-rules';
 
 function normalizePattern(pattern?: string): TemplateIssue['pattern'] {
   if (pattern && isTemplatePattern(pattern)) return pattern;
@@ -67,24 +67,32 @@ export async function analyzeTwigTemplates(
   }
 
   const issues: TemplateIssue[] = [];
+  const factsByFile = new Map<string, TemplateFacts>();
   for (const filePath of findTemplateFiles(templatesPath)) {
     const content = fs.readFileSync(filePath, 'utf8');
+    const relativePath = path.relative(templatesPath, filePath).split(path.sep).join('/');
     const cached = cache?.get(filePath, content);
-    if (cached) {
+    const cachedFacts = cached && (cache?.getFacts(filePath, content) as TemplateFacts | undefined);
+    if (cached && cachedFacts) {
       issues.push(...(cached as TemplateIssue[]));
+      factsByFile.set(relativePath, cachedFacts);
       continue;
     }
 
-    const relativePath = path.relative(templatesPath, filePath).split(path.sep).join('/');
     let fileIssues: TemplateIssue[];
     try {
-      fileIssues = analyzeTemplateSource(content, relativePath).map(toTemplateIssue);
+      const result = analyzeTemplate(content, relativePath);
+      fileIssues = result.issues.map(toTemplateIssue);
+      factsByFile.set(relativePath, result.facts);
+      cache?.set(filePath, content, fileIssues, result.facts);
     } catch (error) {
       throw new Error(`Template analysis failed on ${relativePath}: ${(error as Error).message}`, { cause: error });
     }
-    cache?.set(filePath, content, fileIssues);
     issues.push(...fileIssues);
   }
+
+  // Depends on several files, so it is recomputed from the per-file facts on every run.
+  issues.push(...crossFileRelationIssues(factsByFile).map(toTemplateIssue));
 
   return issues;
 }

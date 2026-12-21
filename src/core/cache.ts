@@ -18,6 +18,8 @@ import { AuditIssue } from '../types.js';
 interface CacheEntry {
   hash: string;
   issues: AuditIssue[];
+  /** Analyzer-specific data kept beside the issues, such as cross-file template facts. */
+  facts?: unknown;
   timestamp: number;
 }
 
@@ -104,11 +106,18 @@ export class AnalysisCache {
     return undefined;
   }
 
+  /** Returns the facts stored with a file if its content hash matches. Does not count as a hit or miss. */
+  getFacts(filePath: string, content: string): unknown {
+    const entry = this.data.entries[filePath];
+    return entry && entry.hash === this.hashContent(content) ? entry.facts : undefined;
+  }
+
   /** Store analysis results for a file. */
-  set(filePath: string, content: string, issues: AuditIssue[]): void {
+  set(filePath: string, content: string, issues: AuditIssue[], facts?: unknown): void {
     this.data.entries[filePath] = {
       hash: this.hashContent(content),
       issues,
+      facts,
       timestamp: Date.now(),
     };
     // Evict oldest entries if we exceed the limit
