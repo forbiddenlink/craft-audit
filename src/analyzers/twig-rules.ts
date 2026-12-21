@@ -695,6 +695,55 @@ function checkHtml(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
   }
 }
 
+const SESSION_TAGS = new Set(['requireLogin', 'requireGuest', 'requireAdmin', 'requirePermission']);
+
+/** What makes a node's output differ per visitor, or undefined. */
+function perVisitorReason(node: TemplateNode): string | undefined {
+  const { tokens } = node;
+  if (node.tagName && SESSION_TAGS.has(node.tagName)) return `{% ${node.tagName} %}`;
+  if (tokens.some((t) => isName(t, 'currentUser'))) return 'currentUser';
+  const csrf = tokens.find((t) => isName(t) && CSRF_NAMES.has(t.value));
+  // csrfInput({ async: true }) renders a placeholder that is filled in per visitor after load.
+  if (csrf && !tokens.some((t) => isName(t, 'async'))) return `${csrf.value}()`;
+  if (findPath(tokens, ['craft', 'app', 'session']) !== -1) return 'craft.app.session';
+  if (referencesRequest(tokens)) return 'craft.app.request';
+  return undefined;
+}
+
+/**
+ * {% cache %} stores the first visitor's output and serves it to everyone, so
+ * per-visitor content inside it leaks one person's data, or CSRF token, to the
+ * next. A cache tag whose own conditions or key mention currentUser is
+ * already varying per user and is left alone.
+ */
+function checkCacheBlocks(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
+  const open: { line: number; reported: boolean; perUser: boolean }[] = [];
+  for (const node of lexed.nodes) {
+    if (node.kind !== 'tag' && node.kind !== 'output') continue;
+    if (node.tagName === 'cache') {
+      open.push({ line: node.line, reported: false, perUser: node.tokens.some((t) => isName(t, 'currentUser')) });
+      continue;
+    }
+    if (node.tagName === 'endcache') {
+      open.pop();
+      continue;
+    }
+    const block = open[open.length - 1];
+    if (!block || block.reported || block.perUser) continue;
+    const reason = perVisitorReason(node);
+    if (!reason) continue;
+    block.reported = true;
+    analysis.report({
+      severity: 'high',
+      pattern: 'cache-user-specific',
+      line: node.line,
+      message: `${reason} inside the {% cache %} block on line ${block.line}: the first visitor's version is cached and shown to everyone`,
+      suggestion:
+        'Move per-visitor output outside the cache block, add "unless currentUser" to the cache tag, or use csrfInput({ async: true }) for forms.',
+    });
+  }
+}
+
 function checkForms(analysis: TemplateAnalysis, lexed: LexedTemplate, html: string): void {
   for (const match of html.matchAll(/<form\b[^>]*>/gi)) {
     const openTag = match[0];
@@ -908,6 +957,7 @@ export function analyzeTemplate(source: string, file: string): { issues: RawTemp
     if (node.kind === 'output' || node.kind === 'tag') checkCodeNode(analysis, node, lexed);
   }
   checkHtml(analysis, lexed);
+  checkCacheBlocks(analysis, lexed);
 
   return { issues: analysis.issues.sort((a, b) => a.line - b.line), facts: collectFacts(analysis, lexed, loops) };
 }

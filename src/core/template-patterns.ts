@@ -86,6 +86,11 @@ export const TEMPLATE_PATTERNS = {
     confidence: 0.7,
   },
   'empty-link': { ruleId: 'template/empty-link', docsUrl: 'https://www.w3.org/WAI/WCAG21/Techniques/html/H30', confidence: 0.8 },
+  'cache-user-specific': {
+    ruleId: 'security/cache-user-specific',
+    docsUrl: 'https://craftcms.com/docs/5.x/reference/twig/tags.html#cache',
+    confidence: 0.85,
+  },
   'missing-lang': { ruleId: 'template/missing-lang', docsUrl: 'https://www.w3.org/WAI/WCAG21/Techniques/html/H57', confidence: 0.9 },
 } as const
 
