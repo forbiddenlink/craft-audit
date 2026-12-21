@@ -1,14 +1,12 @@
 packages:
   - "."
 allowBuilds:
-  msw: true
   puppeteer: true
   sharp: true
 # Pin transitive deps: minimatch for CVE-2024-XXXXX, lodash for CVE-2026-4800/CVE-2026-2950 (both via backstopjs)
 overrides:
   qs: ">=6.16.1 <7"
   basic-ftp: ">=5.3.1 <6"
-  next: ">=16.4.5 <17"
   picomatch: ">=4.0.4 <5"
   rollup: ">=4.59.0 <5"
   lodash: ">=4.18.1 <5"
@@ -22,7 +20,6 @@ overrides:
   js-yaml: ">=4.3.1 <5"
   postcss: ">=8.5.23 <9"
   sharp: ">=0.35.5 <1"
-  vite: ">=8.3.7 <9"
   semver@6: ">=6.3.2 <7"
   semver@7: ">=7.8.6 <8"
   puppeteer: "25.9.0"
