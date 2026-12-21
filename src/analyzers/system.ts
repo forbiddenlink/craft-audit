@@ -223,6 +223,22 @@ function buildIssues(
     });
   }
 
+  if (/-(?:alpha|beta|rc)\b|@(?:alpha|beta|rc|dev)\b|^dev-/i.test(craftInfo.version)) {
+    issues.push({
+      severity: 'medium',
+      category: 'system',
+      type: 'craft-prerelease',
+      ruleId: 'system/craft-prerelease',
+      message: `Craft CMS ${craftInfo.version} is a pre-release build.`,
+      suggestion: craftMajor !== undefined && craftMajor >= 6
+        ? 'Craft 6 rebuilds Craft on Laravel and is not stable yet. Keep production on Craft 5, which stays supported as an LTS release, until Craft 6 ships a stable version.'
+        : 'Run a stable Craft release in production. Pre-releases get no security advisories or support window.',
+      confidence: 0.9,
+      docsUrl: 'https://craftcms.com/knowledge-base/supported-versions',
+      fingerprint: `system/craft-prerelease:${craftInfo.version}`,
+    });
+  }
+
   const phpMajor = parseMajorVersion(craftInfo.phpVersion);
   if (phpMajor !== undefined && phpMajor < 8) {
     issues.push({
