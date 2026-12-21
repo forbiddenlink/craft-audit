@@ -637,6 +637,37 @@ test('SARIF and Bitbucket template paths are relative to the repository root', (
   assert.ok(json.result.issues.some((issue) => issue.file === '_partials/list.twig'));
 });
 
+test('SARIF and Bitbucket paths include the project folder when it sits inside a git repo', () => {
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-audit-repo-'));
+  execFileSync('git', ['init', '-q', repo]);
+  const projectPath = path.join(repo, 'site');
+  fs.mkdirSync(path.join(projectPath, 'templates'), { recursive: true });
+  fs.writeFileSync(
+    path.join(projectPath, 'composer.json'),
+    JSON.stringify({ require: { 'craftcms/cms': '^5.0', php: '^8.2' } }),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(projectPath, 'templates', 'list.twig'),
+    '{% for entry in craft.entries.all() %}{{ entry.title }}{% endfor %}\n',
+    'utf8'
+  );
+  const run = (format) =>
+    execFileSync(
+      'node',
+      [CLI_PATH, 'audit', projectPath, '--skip-visual', '--output', format, '--exit-threshold', 'none'],
+      { encoding: 'utf8' }
+    );
+
+  const sarif = JSON.parse(run('sarif'));
+  const uris = sarif.runs[0].results.map((r) => r.locations[0].physicalLocation.artifactLocation.uri);
+  assert.ok(uris.includes('site/templates/list.twig'), `SARIF uris: ${uris.join(', ')}`);
+  assert.ok(uris.every((uri) => uri.startsWith('site/')), `SARIF uris: ${uris.join(', ')}`);
+
+  const bitbucket = JSON.stringify(JSON.parse(run('bitbucket')));
+  assert.ok(bitbucket.includes('"path":"site/templates/list.twig"'));
+});
+
 test('templates --output json emits parseable issues relative to the path', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-audit-templates-'));
   fs.mkdirSync(path.join(dir, 'blog'));
