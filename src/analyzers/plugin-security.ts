@@ -8,7 +8,7 @@ import {
   effectiveSeverity,
   findAdvisories,
   fixSuggestion,
-  kevNote,
+  exploitNote,
   loadAdvisories,
 } from '../core/advisories';
 
@@ -68,7 +68,7 @@ export function matchPackageAdvisories(
         category: 'security',
         type,
         ruleId: `security/${type}`,
-        message: `${advisory.id}: ${advisory.title}. Installed ${pkg.name}@${pkg.version} is affected.${kevNote(advisory)}`,
+        message: `${advisory.id}: ${advisory.title}. Installed ${pkg.name}@${pkg.version} is affected.${exploitNote(advisory)}`,
         suggestion: fixSuggestion(pkg.name, advisory, range),
         docsUrl: advisory.url,
         confidence: 0.95,
