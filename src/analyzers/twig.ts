@@ -4,109 +4,20 @@ import * as path from 'node:path';
 import { TemplateIssue } from '../types';
 import { AnalysisCache } from '../core/cache.js';
 import { logger } from '../core/logger.js';
+import { TEMPLATE_PATTERNS, isTemplatePattern } from '../core/template-patterns.js';
 import { analyzeTemplateSource, type RawTemplateIssue } from './twig-rules';
 
-const RULE_ID_BY_PATTERN: Record<string, string> = {
-  'n+1': 'template/n-plus-one-loop',
-  'missing-eager-load': 'template/missing-eager-load',
-  deprecated: 'template/deprecated-api',
-  'inefficient-query': 'template/inefficient-query',
-  'missing-limit': 'template/missing-limit',
-  'mixed-loading-strategy': 'template/mixed-loading-strategy',
-  'xss-raw-output': 'security/xss-raw-output',
-  'ssti-dynamic-include': 'security/ssti-dynamic-include',
-  'twig-callable-injection': 'security/twig-callable-injection',
-  'open-redirect': 'security/open-redirect',
-  'raw-sql-in-template': 'security/raw-sql-in-template',
-  'missing-status-filter': 'template/missing-status-filter',
-  'dump-call': 'template/dump-call',
-  'include-tag': 'template/include-tag',
-  'form-missing-csrf': 'template/form-missing-csrf',
-  'img-missing-alt': 'template/img-missing-alt',
-  'input-missing-label': 'template/input-missing-label',
-  'empty-link': 'template/empty-link',
-  'missing-lang': 'template/missing-lang',
-};
-
-const DOCS_URL_BY_PATTERN: Record<string, string> = {
-  'n+1': 'https://craftcms.com/docs/5.x/development/performance',
-  'missing-eager-load': 'https://craftcms.com/docs/5.x/development/element-queries',
-  deprecated: 'https://craftcms.com/docs/5.x/upgrade',
-  'inefficient-query': 'https://craftcms.com/docs/5.x/development/element-queries',
-  'missing-limit': 'https://craftcms.com/docs/5.x/development/element-queries',
-  'mixed-loading-strategy': 'https://craftcms.com/docs/5.x/development/eager-loading.html',
-  'xss-raw-output': 'https://craftcms.com/docs/5.x/development/twig#escaping',
-  'ssti-dynamic-include': 'https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection',
-  'twig-callable-injection': 'https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection',
-  'open-redirect': 'https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html',
-  'raw-sql-in-template': 'https://craftcms.com/docs/5.x/development/element-queries',
-  'missing-status-filter': 'https://craftcms.com/docs/5.x/development/element-queries#status',
-  'dump-call': 'https://craftcms.com/docs/5.x/development/twig#debugging',
-  'include-tag': 'https://twig.symfony.com/doc/3.x/functions/include.html',
-  'form-missing-csrf': 'https://craftcms.com/docs/5.x/development/forms#csrf',
-  'img-missing-alt': 'https://www.w3.org/WAI/tutorials/images/',
-  'input-missing-label': 'https://www.w3.org/WAI/tutorials/forms/labels/',
-  'empty-link': 'https://www.w3.org/WAI/WCAG21/Techniques/html/H30',
-  'missing-lang': 'https://www.w3.org/WAI/WCAG21/Techniques/html/H57',
-};
-
-const KNOWN_PATTERNS = new Set([
-  'n+1',
-  'missing-eager-load',
-  'deprecated',
-  'missing-limit',
-  'mixed-loading-strategy',
-  'xss-raw-output',
-  'ssti-dynamic-include',
-  'twig-callable-injection',
-  'open-redirect',
-  'raw-sql-in-template',
-  'missing-status-filter',
-  'dump-call',
-  'include-tag',
-  'form-missing-csrf',
-  'img-missing-alt',
-  'input-missing-label',
-  'empty-link',
-  'missing-lang',
-]);
-
 function normalizePattern(pattern?: string): TemplateIssue['pattern'] {
-  if (pattern && KNOWN_PATTERNS.has(pattern)) return pattern as TemplateIssue['pattern'];
+  if (pattern && isTemplatePattern(pattern)) return pattern;
   if (pattern) {
     logger.warn(`Unknown template pattern "${pattern}" from template analyzer; mapping to "inefficient-query".`);
   }
   return 'inefficient-query';
 }
 
-const CONFIDENCE_BY_PATTERN: Record<string, number> = {
-  'n+1': 0.82,
-  'missing-eager-load': 0.78,
-  deprecated: 0.95,
-  'missing-limit': 0.74,
-  'mixed-loading-strategy': 0.90,
-  'xss-raw-output': 0.88,
-  'ssti-dynamic-include': 0.92,
-  'twig-callable-injection': 0.9,
-  'open-redirect': 0.85,
-  'raw-sql-in-template': 0.8,
-  'missing-status-filter': 0.70,
-  'dump-call': 0.98,
-  'include-tag': 0.95,
-  'form-missing-csrf': 0.90,
-  'img-missing-alt': 0.85,
-  'input-missing-label': 0.70,
-  'empty-link': 0.80,
-  'missing-lang': 0.90,
-};
-
-function confidenceForPattern(pattern: TemplateIssue['pattern']): number {
-  return CONFIDENCE_BY_PATTERN[pattern] ?? 0.65;
-}
-
 function toTemplateIssue(issue: RawTemplateIssue): TemplateIssue {
   const pattern = normalizePattern(issue.pattern);
-  const ruleId = RULE_ID_BY_PATTERN[pattern] ?? 'template/unknown';
+  const { ruleId, docsUrl, confidence } = TEMPLATE_PATTERNS[pattern];
   const fingerprint = `${ruleId}:${issue.file ?? ''}:${issue.line ?? 0}:${issue.message}`;
 
   return {
@@ -119,8 +30,8 @@ function toTemplateIssue(issue: RawTemplateIssue): TemplateIssue {
     message: issue.message,
     suggestion: issue.suggestion,
     code: issue.code,
-    confidence: confidenceForPattern(pattern),
-    docsUrl: DOCS_URL_BY_PATTERN[pattern],
+    confidence,
+    docsUrl,
     evidence: issue.code ? { snippet: issue.code } : undefined,
     fingerprint,
     fix: issue.fix,
