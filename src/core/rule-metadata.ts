@@ -607,6 +607,11 @@ const RULE_METADATA: Record<string, RuleMetadata> = {
     title: 'MCP exposure check failed',
     description: 'MCP exposure checks did not complete and findings are incomplete.',
   },
+  'security/cache-user-specific': {
+    title: 'Per-visitor content inside {% cache %}',
+    description: 'A {% cache %} block contains currentUser, a CSRF token, session or request data, so one visitor\'s output is cached and served to others.',
+    helpUri: 'https://craftcms.com/docs/5.x/reference/twig/tags.html#cache',
+  },
   'runtime/php-hardening-failed': {
     title: 'PHP hardening check failed',
     description: 'PHP and container hardening checks did not complete and findings are incomplete.',
@@ -1388,6 +1393,13 @@ const EXTENDED_RULE_METADATA: Record<string, ExtendedRuleMetadata> = {
     severity: 'high',
     category: 'runtime',
     fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'security/cache-user-specific': {
+    ...RULE_METADATA['security/cache-user-specific'],
+    severity: 'high',
+    category: 'security',
+    examples: ['{% cache %}{{ currentUser.email }}{% endcache %}', '{% cache %}<form method="post">{{ csrfInput() }}</form>{% endcache %}'],
+    fixGuidance: 'Move per-visitor output out of the cache block, or add "unless currentUser" to the cache tag.',
   },
   'runtime/php-hardening-failed': {
     ...RULE_METADATA['runtime/php-hardening-failed'],
