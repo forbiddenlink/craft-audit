@@ -18,6 +18,9 @@ import { buildConfigRecommendation, ConfigRecommendation } from '../core/recomme
 import { TOOL_VERSION } from '../core/version';
 import { validateProjectPath, ValidationError } from '../core/validate.js';
 
+/** Data contract of the JSON output; changes only when its shape does, not on every release. */
+const RECOMMEND_CONFIG_SCHEMA_VERSION = '1.0.0';
+
 export interface RecommendConfigCommandOptions {
   templates?: string;
   config?: string;
@@ -121,7 +124,8 @@ export async function executeRecommendConfigCommand(
   }
 
   const payload = {
-    schemaVersion: TOOL_VERSION,
+    schemaVersion: RECOMMEND_CONFIG_SCHEMA_VERSION,
+    toolVersion: TOOL_VERSION,
     projectPath: absolutePath,
     templatesPath,
     analyzedAt: new Date().toISOString(),

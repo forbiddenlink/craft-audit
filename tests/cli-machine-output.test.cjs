@@ -100,6 +100,7 @@ test('recommend-config --output json emits parseable recommendation JSON', () =>
   });
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.schemaVersion, '1.0.0');
+  assert.equal(parsed.toolVersion, require('../package.json').version);
   assert.equal(parsed.recommendation.metrics.nPlusOne, 1);
   assert.equal(typeof parsed.suggestedConfig.preset, 'string');
 });

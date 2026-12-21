@@ -64,6 +64,7 @@ First release published to npm. 1.0.0 was never published or tagged.
 - README now clarifies Node.js 18+ required, 22+ recommended
 
 ### Fixed
+- `recommend-config --output json` reported the tool version as `schemaVersion`, so the data contract version changed on every release. `schemaVersion` is now `1.0.0` and the tool version is in `toolVersion`, matching the audit JSON output.
 - SARIF and Bitbucket paths start at the repository root. Projects in a subfolder or monorepo had every code scanning alert pointing at a file that does not exist.
 - False positives found by auditing Craft's public demo projects: GET forms and forms without a `method` are no longer flagged for a missing CSRF token, multi-line `<form>` tags are read whole, `asset.getUrl()` is no longer reported as deprecated, and `devMode` or `allowAdminChanges` set only under a `dev`, `local` or `test` environment key no longer counts as enabled.
 - Fluent `GeneralConfig::create()->devMode()` and `->allowAdminChanges()` are now detected. Both default to `true` when called with no argument.
