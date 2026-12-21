@@ -16,6 +16,7 @@ interface GitHubAdvisory {
   summary: string;
   severity: string;
   withdrawn_at?: string | null;
+  epss?: { percentage: number; percentile: number } | null;
   vulnerabilities: Array<{
     package: {
       ecosystem: string;
@@ -107,6 +108,7 @@ export function buildAdvisories(
           url: advisory.html_url,
         };
         if (advisory.cve_id && kev.has(advisory.cve_id)) entry.kev = true;
+        if (typeof advisory.epss?.percentage === 'number') entry.epss = advisory.epss.percentage;
         byKey.set(key, entry);
       }
       const range: AdvisoryRange = {

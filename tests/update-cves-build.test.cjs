@@ -148,3 +148,10 @@ test('core dependency list is sorted and has no duplicates', () => {
   assert.equal(new Set(CORE_DEPENDENCIES).size, CORE_DEPENDENCIES.length);
   assert.ok(!CORE_DEPENDENCIES.includes('craftcms/cms'));
 });
+
+test('buildAdvisories keeps the EPSS probability when GitHub reports one', () => {
+  const [scored] = buildAdvisories([advisory({ epss: { percentage: 0.42, percentile: 0.97 } })], TRACKED);
+  assert.equal(scored.epss, 0.42);
+  const [unscored] = buildAdvisories([advisory({ epss: null })], TRACKED);
+  assert.equal('epss' in unscored, false);
+});

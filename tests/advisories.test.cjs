@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { dropComposerAuditDuplicates, effectiveSeverity, findAdvisories } = require('../dist/core/advisories');
+const { dropComposerAuditDuplicates, effectiveSeverity, exploitNote, findAdvisories } = require('../dist/core/advisories');
 
 const composerIssue = (message) => ({
   severity: 'high',
@@ -43,4 +43,13 @@ test('findAdvisories returns the matching range for the package only', () => {
 test('effectiveSeverity raises exploited advisories to critical', () => {
   assert.equal(effectiveSeverity({ severity: 'low', kev: true }), 'critical');
   assert.equal(effectiveSeverity({ severity: 'medium' }), 'medium');
+});
+
+test('EPSS raises likely-exploited advisories to high and says why', () => {
+  assert.equal(effectiveSeverity({ severity: 'medium', epss: 0.35 }), 'high');
+  assert.equal(effectiveSeverity({ severity: 'medium', epss: 0.01 }), 'medium');
+  assert.equal(effectiveSeverity({ severity: 'critical', epss: 0.35 }), 'critical');
+  assert.match(exploitNote({ severity: 'medium', epss: 0.35 }), /35% chance of exploitation/);
+  assert.equal(exploitNote({ severity: 'medium', epss: 0.01 }), '');
+  assert.match(exploitNote({ severity: 'low', kev: true, epss: 0.9 }), /CISA/);
 });
