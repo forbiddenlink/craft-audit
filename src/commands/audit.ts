@@ -13,6 +13,7 @@ import { collectSystemInfo } from '../analyzers/system';
 import { collectSecurityIssues } from '../analyzers/security';
 import { analyzePluginSecurity } from '../analyzers/plugin-security';
 import { analyzePhpHardening } from '../analyzers/php-hardening';
+import { analyzeModuleSecurity } from '../analyzers/module-security';
 import { analyzeComposerSupplyChain } from '../analyzers/composer-supply-chain';
 import { probeExposure } from '../analyzers/exposure-probes';
 import { dropComposerAuditDuplicates } from '../core/advisories';
@@ -578,6 +579,21 @@ async function runAudit(config: AuditConfig, cache?: AnalysisCache): Promise<Aud
           category: 'security',
           failureMessage: 'PHP hardening analyzer failed; php.ini and Dockerfile findings may be incomplete.',
           run: () => analyzePhpHardening(config.projectPath),
+        },
+        config,
+        true
+      ),
+    });
+
+    tasks.push({
+      name: 'Module and controller code',
+      promise: runAnalyzerStep(
+        {
+          name: 'Checking custom module and controller code',
+          ruleId: 'runtime/module-security-failed',
+          category: 'security',
+          failureMessage: 'Module code analyzer failed; controller and query findings may be incomplete.',
+          run: () => analyzeModuleSecurity(config.projectPath, config.securityFileLimit),
         },
         config,
         true
