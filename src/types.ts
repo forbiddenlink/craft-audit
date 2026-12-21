@@ -60,7 +60,7 @@ export interface SystemIssue extends AuditIssue {
 
 export interface SecurityIssue extends AuditIssue {
   category: 'security';
-  type: 'dev-mode' | 'admin-changes' | 'env-exposure' | 'permissions' | 'scan-truncated' | 'hardcoded-key' | 'security-key' | 'csrf-disabled' | 'dangerous-extensions' | 'known-cve' | 'plugin-cve' | 'dependency-cve' | 'insecure-production-config' | 'insecure-url' | 'http-header-check';
+  type: 'dev-mode' | 'admin-changes' | 'env-exposure' | 'permissions' | 'scan-truncated' | 'hardcoded-key' | 'security-key' | 'csrf-disabled' | 'dangerous-extensions' | 'known-cve' | 'plugin-cve' | 'dependency-cve' | 'insecure-production-config' | 'insecure-url' | 'http-header-check' | 'controller-access' | 'sql-injection';
 }
 
 export interface VisualIssue extends AuditIssue {

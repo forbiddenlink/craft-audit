@@ -554,6 +554,30 @@ const RULE_METADATA: Record<string, RuleMetadata> = {
     title: 'Plugin vulnerability scan failed',
     description: 'Plugin and dependency advisory matching did not complete and findings are incomplete.',
   },
+  'security/controller-anonymous-get-write': {
+    title: 'Anonymous controller action writes on GET',
+    description: 'A controller action that anonymous visitors can call saves or deletes data without requiring POST, so it has no CSRF protection.',
+    helpUri: 'https://craftcms.com/docs/5.x/extend/controllers.html',
+  },
+  'security/controller-csrf-disabled': {
+    title: 'Controller disables CSRF validation',
+    description: 'A custom controller sets enableCsrfValidation to false, so its POST actions accept forged cross-site requests.',
+    helpUri: 'https://craftcms.com/docs/5.x/extend/controllers.html',
+  },
+  'security/php-sql-injection': {
+    title: 'SQL built from a variable',
+    description: 'Custom PHP builds a SQL condition or command by inserting a variable into the query string.',
+    helpUri: 'https://www.yiiframework.com/doc/guide/2.0/en/db-query-builder#where',
+  },
+  'security/controller-open-redirect': {
+    title: 'Controller redirects to a request parameter',
+    description: 'A controller passes a URL from the request straight to redirect(), letting attackers send visitors to any site.',
+    helpUri: 'https://craftcms.com/docs/5.x/extend/controllers.html',
+  },
+  'runtime/module-security-failed': {
+    title: 'Module code check failed',
+    description: 'Custom module and controller checks did not complete and findings are incomplete.',
+  },
   'runtime/php-hardening-failed': {
     title: 'PHP hardening check failed',
     description: 'PHP and container hardening checks did not complete and findings are incomplete.',
@@ -1266,6 +1290,36 @@ const EXTENDED_RULE_METADATA: Record<string, ExtendedRuleMetadata> = {
   },
   'runtime/plugin-security-failed': {
     ...RULE_METADATA['runtime/plugin-security-failed'],
+    severity: 'high',
+    category: 'runtime',
+    fixGuidance: 'Check error details and fix analyzer configuration.',
+  },
+  'security/controller-anonymous-get-write': {
+    ...RULE_METADATA['security/controller-anonymous-get-write'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: 'Call $this->requirePostRequest() first in the action, validate input, and rate-limit anonymous writes.',
+  },
+  'security/controller-csrf-disabled': {
+    ...RULE_METADATA['security/controller-csrf-disabled'],
+    severity: 'medium',
+    category: 'security',
+    fixGuidance: "Keep CSRF validation on; for webhooks, disable it per action and verify the sender's signature.",
+  },
+  'security/php-sql-injection': {
+    ...RULE_METADATA['security/php-sql-injection'],
+    severity: 'high',
+    category: 'security',
+    fixGuidance: "Use hash conditions or bound parameters: where(['id' => $id]) or where('id = :id', [':id' => $id]).",
+  },
+  'security/controller-open-redirect': {
+    ...RULE_METADATA['security/controller-open-redirect'],
+    severity: 'medium',
+    category: 'security',
+    fixGuidance: "Use redirectToPostedUrl() with a hashed redirectInput(), or getValidatedBodyParam('redirect').",
+  },
+  'runtime/module-security-failed': {
+    ...RULE_METADATA['runtime/module-security-failed'],
     severity: 'high',
     category: 'runtime',
     fixGuidance: 'Check error details and fix analyzer configuration.',
