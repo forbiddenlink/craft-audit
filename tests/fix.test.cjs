@@ -15,7 +15,7 @@ test('template analyzer returns fix metadata for missing-limit issues', async ()
 
   for (const issue of missingLimitIssues) {
     assert.ok(issue.fix, `Issue at line ${issue.line} should have fix metadata`);
-    assert.equal(issue.fix.safe, true, 'missing-limit fix should be safe');
+    assert.equal(issue.fix.safe, false, 'missing-limit fix truncates results, so it must not be auto-applied');
     assert.equal(issue.fix.search, '.all()');
     assert.equal(issue.fix.replacement, '.limit(100).all()');
   }
@@ -133,8 +133,9 @@ test('issues have correct fix safety classification', async () => {
   const fixturesPath = path.join(__dirname, 'fixtures', 'templates');
   const issues = await analyzeTwigTemplates(fixturesPath, false);
 
-  const safeRules = ['template/missing-limit', 'template/missing-status-filter', 'template/deprecated-api', 'template/include-tag'];
-  const unsafeRules = ['template/xss-raw-output', 'template/dump-call'];
+  const safeRules = ['template/deprecated-api', 'template/include-tag'];
+  // missing-limit changes output: lists longer than the limit are cut, so it must never be auto-applied.
+  const unsafeRules = ['template/missing-limit', 'template/xss-raw-output', 'template/dump-call'];
 
   for (const issue of issues) {
     if (!issue.fix) continue;

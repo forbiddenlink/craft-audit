@@ -91,7 +91,7 @@ craft-audit audit /path/to/craft-project --output sarif --sarif-category securit
 # Disable colored output (also respects NO_COLOR env var)
 craft-audit audit /path/to/craft-project --no-color
 
-# Templates only
+# Templates only (add --output json for machine-readable issues)
 craft-audit templates /path/to/templates
 
 # Visual regression
@@ -198,7 +198,7 @@ See [docs/presets.md](docs/presets.md) for details.
 | `template/mixed-loading-strategy` | Mixed `.with()` and `.eagerly()` usage |
 | `security/xss-raw-output` | Unescaped raw output (XSS risk) |
 | `security/ssti-dynamic-include` | Dynamic include/embed (SSTI risk) |
-| `template/missing-status-filter` | Missing `.status()` on `.all()` queries |
+| `template/any-status-query` | `.status(null)` or `.anyStatus()` returns disabled and expired elements |
 | `template/dump-call` | Debug dump/dd call in template |
 | `template/include-tag` | Include tag usage |
 | `template/form-missing-csrf` | Form missing `{{ csrfInput() }}` |

@@ -420,7 +420,6 @@ test('ruleSettings can override severity from config', () => {
       skipVisual: true,
       ruleSettings: {
         'template/n-plus-one-loop': { severity: 'low' },
-        'template/missing-status-filter': { enabled: false },
       },
     }),
     'utf8'
@@ -609,4 +608,44 @@ test('audit exits by configured threshold', () => {
       ),
     /Command failed/
   );
+});
+
+test('SARIF and Bitbucket template paths are relative to the repository root', () => {
+  const projectPath = makeMinimalCraftProject();
+  fs.mkdirSync(path.join(projectPath, 'templates', '_partials'), { recursive: true });
+  fs.writeFileSync(
+    path.join(projectPath, 'templates', '_partials', 'list.twig'),
+    '{% for entry in craft.entries.all() %}{{ entry.title }}{% endfor %}\n',
+    'utf8'
+  );
+  const run = (format) =>
+    execFileSync(
+      'node',
+      [CLI_PATH, 'audit', projectPath, '--skip-system', '--skip-security', '--skip-visual', '--output', format, '--exit-threshold', 'none'],
+      { encoding: 'utf8' }
+    );
+
+  const sarif = JSON.parse(run('sarif'));
+  const uris = sarif.runs[0].results.map((r) => r.locations[0].physicalLocation.artifactLocation.uri);
+  assert.ok(uris.includes('templates/_partials/list.twig'), `SARIF uris: ${uris.join(', ')}`);
+
+  const bitbucket = JSON.stringify(JSON.parse(run('bitbucket')));
+  assert.ok(bitbucket.includes('"path":"templates/_partials/list.twig"'));
+
+  // JSON keeps the documented templates-relative path.
+  const json = JSON.parse(run('json'));
+  assert.ok(json.result.issues.some((issue) => issue.file === '_partials/list.twig'));
+});
+
+test('templates --output json emits parseable issues relative to the path', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-audit-templates-'));
+  fs.mkdirSync(path.join(dir, 'blog'));
+  fs.writeFileSync(path.join(dir, 'blog', 'index.twig'), '{% for e in craft.entries.all() %}{{ e.title }}{% endfor %}\n', 'utf8');
+
+  const parsed = JSON.parse(execFileSync('node', [CLI_PATH, 'templates', dir, '--output', 'json'], { encoding: 'utf8' }));
+  assert.equal(parsed.templatesPath, dir);
+  assert.ok(parsed.issues.some((issue) => issue.ruleId === 'template/missing-limit' && issue.file === 'blog/index.twig'));
+
+  const bad = spawnSync('node', [CLI_PATH, 'templates', dir, '--output', 'sarif'], { encoding: 'utf8' });
+  assert.equal(bad.status, 1);
 });

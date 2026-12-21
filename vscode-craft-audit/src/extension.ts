@@ -160,7 +160,7 @@ function updateStatusBar(count: number) {
 
 async function clearCache() {
     try {
-        await runner.clearCache();
+        await runner.clearCache(getConfig());
         vscode.window.showInformationMessage('Craft Audit: Analysis cache cleared');
     } catch (error) {
         outputChannel.appendLine(`Error clearing cache: ${error}`);

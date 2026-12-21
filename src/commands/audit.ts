@@ -393,11 +393,28 @@ function applyDebugProfileEnrichment(
   }
 }
 
+/**
+ * Template findings carry paths relative to the templates directory. SARIF and
+ * Bitbucket resolve paths against the repository root, so prefix them there.
+ * The JSON formats keep their documented shape.
+ */
+function withRepoRelativeTemplatePaths(result: AuditResult, templatesPath: string): AuditResult {
+  const prefix = path.relative(result.projectPath, templatesPath).split(path.sep).join('/');
+  if (!prefix || prefix.startsWith('..')) return result;
+  return {
+    ...result,
+    issues: result.issues.map((issue) =>
+      issue.category === 'template' && issue.file ? { ...issue, file: `${prefix}/${issue.file}` } : issue
+    ),
+  };
+}
+
 function renderAndWriteOutput(
   result: AuditResult,
   outputFormat: string,
   options: AuditCommandOptions,
-  suppressedCount: number
+  suppressedCount: number,
+  templatesPath: string
 ): void {
   let renderedOutput: string | undefined;
   if (outputFormat === 'json') {
@@ -405,11 +422,11 @@ function renderAndWriteOutput(
   } else if (outputFormat === 'json-stream') {
     renderedOutput = new JsonStreamReporter().toNdjson(result);
   } else if (outputFormat === 'sarif') {
-    renderedOutput = new SarifReporter().toSarif(result, {
+    renderedOutput = new SarifReporter().toSarif(withRepoRelativeTemplatePaths(result, templatesPath), {
       category: options.sarifCategory,
     });
   } else if (outputFormat === 'bitbucket') {
-    renderedOutput = new BitbucketInsightsReporter().toJson(result, {
+    renderedOutput = new BitbucketInsightsReporter().toJson(withRepoRelativeTemplatePaths(result, templatesPath), {
       reportId: options.bitbucketReportId,
       reportLink: options.bitbucketReportLink,
     });
@@ -843,7 +860,7 @@ export async function executeAuditCommand(projectPath: string, options: AuditCom
     return;
   }
 
-  renderAndWriteOutput(filteredResult, outputFormat, effectiveOptions, suppressedCount);
+  renderAndWriteOutput(filteredResult, outputFormat, effectiveOptions, suppressedCount, config.templatesPath!);
 
   // CSP header generation
   if (effectiveOptions.generateCsp) {

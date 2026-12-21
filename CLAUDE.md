@@ -18,14 +18,14 @@ Bitbucket. Repo: github.com/forbiddenlink/craft-audit.
 - Package manager: **pnpm** (`packageManager: pnpm@10.34.5` in package.json, single-package
   workspace via `pnpm-workspace.yaml`) - not npm, despite what older docs in this repo say
 - CLI framework: Commander.js. Dependencies are intentionally minimal: `chalk`, `commander`,
-  `minimatch`, `next-safe-action`, `ora`, `pino`. `backstopjs` is optional (visual regression)
+  `minimatch`, `ora`, `pino`. `backstopjs` is optional (visual regression)
 - Template analysis is pure TypeScript: `src/analyzers/twig-lexer.ts` tokenizes Twig and
   `src/analyzers/twig-rules.ts` runs the rules on the tokens. No PHP runtime is needed
 - Both **ESLint** (`eslint.config.mjs`, primary `lint`/`lint:fix` scripts) and **Biome**
   (`biome.json`, `biome:check`/`biome:fix`/`biome:format`/`lint-baseline` scripts) are
   configured; ESLint is what CI and the `lint` script run
-- Tests use the **Node built-in test runner** (`node:test`), not Jest/Vitest, even though
-  Vitest is a devDependency (used only by `test:coverage`)
+- Tests use the **Node built-in test runner** (`node:test`); `test:coverage` uses its
+  `--experimental-test-coverage` flag
 
 ## Commands
 

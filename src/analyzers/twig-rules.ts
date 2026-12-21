@@ -7,6 +7,7 @@
 
 import type { Fix } from '../types';
 import { lexTemplate, type LexedTemplate, type TemplateNode, type Token } from './twig-lexer';
+import { TEMPLATE_PATTERNS, isTemplatePattern } from '../core/template-patterns';
 
 export interface RawTemplateIssue {
   severity: 'high' | 'medium' | 'low' | 'info';
@@ -217,7 +218,8 @@ class TemplateAnalysis {
     const rules = this.suppressions.get(line);
     if (!rules) return false;
     if (rules.length === 0) return true;
-    return rules.some((rule) => rule === pattern || rule === `template/${pattern}` || rule === `security/${pattern}`);
+    const ruleId = isTemplatePattern(pattern) ? TEMPLATE_PATTERNS[pattern].ruleId : undefined;
+    return rules.some((rule) => rule === pattern || rule === ruleId || rule === `template/${pattern}` || rule === `security/${pattern}`);
   }
 
   codeAt(line: number): string {
@@ -315,18 +317,7 @@ function checkLoops(analysis: TemplateAnalysis, lexed: LexedTemplate): void {
           message: 'Query in loop without .limit() may fetch too many results',
           suggestion: 'Add .limit(n) to paginate results',
           code: query.text.trim(),
-          fix: { safe: true, search: '.all()', replacement: '.limit(100).all()', description: 'Add .limit(100)' },
-        });
-      }
-      if (allToken && !methods.has('status')) {
-        analysis.report({
-          severity: 'low',
-          pattern: 'missing-status-filter',
-          line: fixLine,
-          message: 'Query uses .all() without .status() filter - may include drafts/disabled entries',
-          suggestion: "Add .status('live') to only fetch published entries, or .status(['live', 'pending']) if needed",
-          code: query.text.trim(),
-          fix: { safe: true, search: '.all()', replacement: ".status('live').all()", description: "Add .status('live')" },
+          fix: { safe: false, search: '.all()', replacement: '.limit(100).all()', description: 'Add .limit(100) (changes output: lists longer than 100 are cut)' },
         });
       }
     }
@@ -431,6 +422,17 @@ function checkCodeNode(analysis: TemplateAnalysis, node: TemplateNode, lexed: Le
         message: 'craft.config is deprecated',
         suggestion: 'Use craft.app.config.general instead',
         fix: { safe: true, search: 'craft.config.', replacement: 'craft.app.config.general.', description: 'Replace with craft.app.config.general' },
+      });
+    }
+    if (isPunct(tokens[i - 1], '.') && isPunct(tokens[i + 1], '(') && (
+      (isName(t, 'status') && isName(tokens[i + 2], 'null') && isPunct(tokens[i + 3], ')')) || isName(t, 'anyStatus')
+    )) {
+      analysis.report({
+        severity: 'low',
+        pattern: 'any-status-query',
+        line: t.line,
+        message: `.${t.value}(${t.value === 'status' ? 'null' : ''}) returns disabled, pending and expired elements, not only live ones`,
+        suggestion: "Element queries already default to live elements. Remove this unless the template is only shown to signed-in editors.",
       });
     }
     if (isName(t, 'date_modify') && isPunct(tokens[i - 1], '|')) {
