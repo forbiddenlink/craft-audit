@@ -236,7 +236,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-v9qv-c7wm-wgmf",
-    "epss": 0.03255
+    "epss": 0.03282
   },
   {
     "id": "CVE-2024-35241",
@@ -255,7 +255,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-47f6-5gq3-vx9c",
-    "epss": 0.01041
+    "epss": 0.0105
   },
   {
     "id": "CVE-2024-24821",
@@ -320,7 +320,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-x7cr-6qr6-2hh6",
-    "epss": 0.01886
+    "epss": 0.0187
   },
   {
     "id": "CVE-2021-41116",
@@ -709,7 +709,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-f74w-488g-8x5r",
-    "epss": 0.00293
+    "epss": 0.00294
   },
   {
     "id": "CVE-2026-55793",
@@ -955,7 +955,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-95wr-3f2v-v2wh",
-    "epss": 0.01015
+    "epss": 0.01099
   },
   {
     "id": "CVE-2026-41129",
@@ -1129,7 +1129,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-cc7p-2j3x-x7xf",
-    "epss": 0.09555
+    "epss": 0.12904
   },
   {
     "id": "CVE-2026-32264",
@@ -1865,7 +1865,7 @@
     ],
     "url": "https://github.com/advisories/GHSA-x684-96hh-833x",
     "kev": true,
-    "epss": 0.22101
+    "epss": 0.23539
   },
   {
     "id": "CVE-2024-56145",
@@ -1991,7 +1991,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-hq4f-mv3q-8wcv",
-    "epss": 0.53242
+    "epss": 0.53902
   },
   {
     "id": "CVE-2024-21622",
@@ -2251,7 +2251,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-h972-v458-m892",
-    "epss": 0.01316
+    "epss": 0.01348
   },
   {
     "id": "CVE-2022-37251",
@@ -2982,7 +2982,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-frj9-9rwc-pw9j",
-    "epss": 0.00345
+    "epss": 0.00374
   },
   {
     "id": "CVE-2026-32266",
@@ -3161,7 +3161,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-2x45-7fc3-mxwq",
-    "epss": 0.00148
+    "epss": 0.00149
   },
   {
     "id": "CVE-2021-46743",
@@ -3320,6 +3320,21 @@
     ],
     "url": "https://github.com/advisories/GHSA-wpwq-4j6v-78m3",
     "epss": 0.00106
+  },
+  {
+    "id": "CVE-2026-147643",
+    "ghsa": "GHSA-2g6w-c7gx-fxj8",
+    "package": "guzzlehttp/guzzle",
+    "title": "Guzzle: Reparsed URI string can bypass host-based checks",
+    "severity": "medium",
+    "ranges": [
+      {
+        "vulnerable": ">= 8.0.0, < 8.5.5",
+        "fixedIn": "8.5.5"
+      }
+    ],
+    "url": "https://github.com/advisories/GHSA-2g6w-c7gx-fxj8",
+    "epss": 0.00313
   },
   {
     "id": "CVE-2022-31091",
@@ -3904,7 +3919,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-hrmw-qprp-wgmc",
-    "epss": 0.00229
+    "epss": 0.00234
   },
   {
     "id": "CVE-2026-35453",
@@ -3935,7 +3950,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-6wpp-88cp-7q68",
-    "epss": 0.00206
+    "epss": 0.0021
   },
   {
     "id": "CVE-2026-34084",
@@ -3966,7 +3981,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-q4q6-r8wh-5cgh",
-    "epss": 0.00739
+    "epss": 0.00755
   },
   {
     "id": "CVE-2026-108360",
@@ -4650,7 +4665,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-m557-wrgg-6rp4",
-    "epss": 0.00156
+    "epss": 0.00195
   },
   {
     "id": "CVE-2026-44167",
@@ -5053,7 +5068,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-3rg7-wf37-54rm",
-    "epss": 0.03373
+    "epss": 0.0344
   },
   {
     "id": "CVE-2024-50345",
@@ -5376,7 +5391,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9",
-    "epss": 0.00233
+    "epss": 0.00421
   },
   {
     "id": "CVE-2022-24894",
@@ -6001,7 +6016,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq",
-    "epss": 0.0039
+    "epss": 0.00488
   },
   {
     "id": "CVE-2026-46635",
@@ -6386,7 +6401,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-pgxq-p76c-x9cg",
-    "epss": 0.00312
+    "epss": 0.00297
   },
   {
     "id": "CVE-2026-45697",
@@ -6405,7 +6420,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-x7m9-mwc2-g6w2",
-    "epss": 0.00475
+    "epss": 0.00484
   },
   {
     "id": "CVE-2025-32427",
@@ -6599,7 +6614,7 @@
       }
     ],
     "url": "https://github.com/advisories/GHSA-cjcc-p67m-7qxm",
-    "epss": 0.80232
+    "epss": 0.80124
   },
   {
     "id": "CVE-2024-32877",
