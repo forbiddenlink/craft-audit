@@ -66,7 +66,7 @@ const FORM_ACTION_RE = /<form[^>]+action\s*=\s*["']([^"']+)["']/gi;
 const FONT_FACE_URL_RE = /url\(\s*["']?([^"')]+)["']?\s*\)/gi;
 
 // Inline patterns
-const INLINE_SCRIPT_RE = /<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi;
+const INLINE_SCRIPT_RE = /<script(?:\s[^>]*)?>[\s\S]*?<\/script[^>]*>/gi;
 const SCRIPT_WITH_SRC_RE = /<script[^>]+src\s*=/i;
 const INLINE_STYLE_ATTR_RE = /\bstyle\s*=\s*["'][^"']+["']/gi;
 

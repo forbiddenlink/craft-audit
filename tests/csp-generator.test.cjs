@@ -45,6 +45,20 @@ test('CSP generator detects inline scripts and adds unsafe-inline', async () => 
   assert.ok(policy.warnings.some(w => w.includes("'unsafe-inline' detected in script-src")));
 });
 
+test('CSP generator detects inline scripts whose end tag has whitespace', async () => {
+  const { tempRoot, templatesDir } = createTempProject();
+
+  fs.writeFileSync(
+    path.join(templatesDir, 'page.twig'),
+    `<script>console.log("hello");</script >`,
+    'utf8'
+  );
+
+  const policy = await generateCspPolicy(tempRoot, templatesDir);
+
+  assert.equal(policy.hasUnsafeInlineScript, true);
+});
+
 test('CSP generator does not flag script tags with src as inline', async () => {
   const { tempRoot, templatesDir } = createTempProject();
 
