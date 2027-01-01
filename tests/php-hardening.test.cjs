@@ -94,7 +94,11 @@ test('Dockerfile with non-root final USER is clean; only final stage counts', as
   assert.deepEqual(ids(await run({ 'Dockerfile.prod': df2 })), ['security/docker-runs-as-root']);
 });
 
-test('EOL php image is high, 8.2+ is not flagged', async () => {
+// PHP support dates are compared with today, so these tests pin the clock.
+const pin = (t, day) => t.mock.timers.enable({ apis: ['Date'], now: Date.parse(`${day}T12:00:00Z`) });
+
+test('EOL php image is high, 8.2+ is not flagged', async (t) => {
+  pin(t, '2026-11-18');
   for (const tag of ['7.4-apache', '8.0-fpm', '8.1-fpm-alpine']) {
     const issues = await run({ Dockerfile: `FROM php:${tag}\nUSER www-data\n` });
     assert.deepEqual(ids(issues), ['security/docker-php-eol-image'], tag);
@@ -105,7 +109,15 @@ test('EOL php image is high, 8.2+ is not flagged', async () => {
   assert.deepEqual(await run({ Dockerfile: 'FROM php:8.10-fpm\nUSER www-data\n' }), []);
 });
 
-test('Craft official images: EOL tags are flagged and their non-root default USER is inherited', async () => {
+test('php 8.2 image is flagged once its support ends, and the advice names a supported version', async (t) => {
+  pin(t, '2027-01-01');
+  const issues = await run({ Dockerfile: 'FROM php:8.2-fpm\nUSER www-data\n' });
+  assert.deepEqual(ids(issues), ['security/docker-php-eol-image']);
+  assert.match(issues[0].suggestion, /8\.3 or newer/);
+});
+
+test('Craft official images: EOL tags are flagged and their non-root default USER is inherited', async (t) => {
+  pin(t, '2026-11-18');
   const eol = await run({ Dockerfile: 'FROM craftcms/nginx:8.0\n' });
   assert.deepEqual(ids(eol), ['security/docker-php-eol-image']);
   assert.deepEqual(ids(await run({ Dockerfile: 'FROM craftcms/php-fpm:7.4-dev\n' })), [
