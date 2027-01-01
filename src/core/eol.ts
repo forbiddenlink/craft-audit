@@ -53,6 +53,14 @@ export function phpSupport(major: number, minor: number, today: Date = new Date(
   return { state: 'unknown' };
 }
 
+/** Oldest tracked PHP minor release that still gets security fixes on `today`. */
+export function oldestSupportedPhp(today: Date = new Date()): string {
+  const versions = Object.keys(PHP_SECURITY_END);
+  return (
+    versions.find((v) => classify(PHP_SECURITY_END[v], today).state !== 'eol') ?? versions[versions.length - 1]
+  );
+}
+
 /** Security support status of Craft CMS `major` on `today`. */
 export function craftSupport(major: number, today: Date = new Date()): SupportStatus {
   const endsOn = CRAFT_SECURITY_END[major];

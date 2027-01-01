@@ -4,7 +4,7 @@ import * as path from 'node:path';
 import { CraftInfo, PluginInfo, SystemIssue } from '../types';
 import { collectComposerSystemIssues } from './composer-checks';
 import { PHP_BASE_IMAGE } from './php-hardening';
-import { craftSupport, phpSupport } from '../core/eol';
+import { craftSupport, oldestSupportedPhp, phpSupport } from '../core/eol';
 
 interface ComposerJson {
   require?: Record<string, string>;
@@ -247,7 +247,7 @@ function buildIssues(
       type: 'php-version',
       ruleId: 'system/php-version-old',
       message: `Detected PHP version/constraint ${craftInfo.phpVersion}, which is likely too old for modern Craft releases.`,
-      suggestion: 'Target PHP 8.2+ for new Craft 5 projects and CI runners.',
+      suggestion: `Target PHP ${oldestSupportedPhp(today)}+ for new Craft 5 projects and CI runners.`,
       confidence: 0.85,
       docsUrl: 'https://craftcms.com/docs/5.x/requirements',
       fingerprint: `system/php-version-old:${craftInfo.phpVersion}`,
