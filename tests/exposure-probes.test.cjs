@@ -110,7 +110,8 @@ test('control panel public: 200 and 302 to login', async () => {
   assert.deepEqual(issues, []);
 });
 
-test('PHP EOL rules from X-Powered-By; the header itself is left to the header check', async () => {
+test('PHP EOL rules from X-Powered-By; the header itself is left to the header check', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-11-18T12:00:00Z') });
   let issues = await run({ '/': { status: 200, body: 'x', headers: { 'x-powered-by': 'Craft CMS' } } });
   assert.deepEqual(issues, []);
   issues = await run({ '/': { status: 200, body: 'x', headers: { 'x-powered-by': 'PHP/8.1.27' } } });

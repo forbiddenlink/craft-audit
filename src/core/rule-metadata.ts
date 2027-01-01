@@ -1016,7 +1016,7 @@ const EXTENDED_RULE_METADATA: Record<string, ExtendedRuleMetadata> = {
     ...RULE_METADATA['system/php-version-old'],
     severity: 'medium',
     category: 'system',
-    fixGuidance: 'Upgrade to PHP 8.2 or newer.',
+    fixGuidance: 'Upgrade to a PHP version that still receives security fixes.',
   },
   'system/composer-tooling-missing': {
     ...RULE_METADATA['system/composer-tooling-missing'],

@@ -3,7 +3,7 @@ import * as path from 'node:path';
 
 import { SecurityIssue } from '../types';
 import { checkNginxImages } from './server-software';
-import { phpSupport } from '../core/eol';
+import { oldestSupportedPhp, phpSupport } from '../core/eol';
 
 const MAX_DEPTH = 3;
 const SKIP_DIRS = new Set(['vendor', 'node_modules', '.git']);
@@ -275,7 +275,7 @@ function checkDockerfile(content: string, file: string): SecurityIssue[] {
         file,
         e.line,
         `Base image uses PHP ${e.version}, which is past end of life and no longer receives security fixes.`,
-        'Upgrade to a supported PHP image (8.2 or newer; check the Craft CMS requirements for your version).',
+        `Upgrade to a supported PHP image (${oldestSupportedPhp()} or newer; check the Craft CMS requirements for your version).`,
       ),
     );
   }
